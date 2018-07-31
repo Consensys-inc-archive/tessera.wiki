@@ -1,4 +1,3 @@
-# TODO: Add export options document.
 # Migration Utilities
 Two utilities are included to help with migrating existing Constellation configurations and datastores for use with Tessera.  These utilites are included in the Tessera project and will be available for use after building Tessera with Maven.
 
