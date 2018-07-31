@@ -7,8 +7,22 @@ command line property.  A sample configuration file can be found [here](https://
 Tessera uses cryptographic keys to provide transaction privacy.  You can use an existing private/public key pair or have Tessera generate a new key pair for you.
 
 ### Using existing keys
-Existing keys can be included in `config.json` in one of two ways:
-* __Directly__ (preferred): 
+Existing keys can be included in `config.json` in several ways:
+* __Filesystem__:  
+ The keys are provided through files, e.g.:
+ ```
+     "keys": {
+         "passwordFile": "/path/to/passwords",
+         "keyData": [
+             {
+                 "privateKeyPath": "/path/to/privatekey",
+                 "publicKeyPath": "/path/to/publicKey"
+             }
+         ]
+     }
+ ```
+
+* __Directly__: 
 ```
     "keys": {
         "keyData": [
@@ -61,20 +75,6 @@ Existing keys can be included in `config.json` in one of two ways:
         ]
     }
 ```
-
-* __Filesystem__:  
- The keys are provided through files, e.g.:
- ```
-     "keys": {
-         "passwordFile": "/path/to/passwords",
-         "keyData": [
-             {
-                 "privateKeyPath": "/path/to/privatekey",
-                 "publicKeyPath": "/path/to/publicKey"
-             }
-         ]
-     }
- ```
 
 ### Generating keys
 If keys do not already exist they can be generated using the `-keygen` option. 
