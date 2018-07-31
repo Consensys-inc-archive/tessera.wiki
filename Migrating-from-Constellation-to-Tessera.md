@@ -23,7 +23,7 @@ tessera-config-migration /path/to/constellation-config.toml
 ```
 
 ## Data Migration Utility
-This utility migrates a Constellation datastore to a Tessera compatible one.  
+This utility migrates a Constellation datastore (BerkeleyDB or directory/file storage) to a Tessera compatible one (H2, SQLITE).  By default Tessera uses an H2 database, however alternatives can be configured.  See the [README](https://github.com/QuorumEngineering/tessera) for more details.
 
 To make running the utility commands simpler, you can first create an `alias`:
 
@@ -44,13 +44,11 @@ usage: tessera-data-migration
 
 #### Migrating BerkeleyDB (bdb)
 To migrate a BerkeleyDB (bdb) database for use with Tessera you must first export your existing store using `db_dump`:
-
 ```
 db_dump -f exported.txt c1/cn§.db/payload.db
 ```
 
 Then run the following command to perform the migration:
-
 ```
 tessera-data-migration -storetype bdb -inputpath exported.txt
 ```
