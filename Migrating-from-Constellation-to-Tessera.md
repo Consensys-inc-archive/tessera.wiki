@@ -19,7 +19,7 @@ tessera-config-migration help
 
 To migrate a `.toml` file to `.json` with no overrides, run:
 ```
-tessera-config-migration /path/to/constellation-config.toml
+tessera-config-migration --tomlfile="/path/to/constellation-config.toml"
 ```
 
 ## Data Migration Utility
