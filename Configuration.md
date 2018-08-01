@@ -45,7 +45,7 @@ Existing keys can be included in `config.json` in several ways:
                     },
                     "type": "unlocked"
                 },
-                "publicKey": "+UuD63zItL1EbjxkKUljMgG8Z1w0AJ8pNOR4iq2yQc="
+                "publicKey": "/+UuD63zItL1EbjxkKUljMgG8Z1w0AJ8pNOR4iq2yQc="
             }
         ]
     }     
@@ -70,7 +70,7 @@ Existing keys can be included in `config.json` in several ways:
                     },
                     "type": "argon2sbox"
                 },
-                "publicKey": "+UuD63zItL1EbjxkKUljMgG8Z1w0AJ8pNOR4iq2yQc="
+                "publicKey": "/+UuD63zItL1EbjxkKUljMgG8Z1w0AJ8pNOR4iq2yQc="
             }
         ]
     }
