@@ -22,6 +22,11 @@ To migrate a `.toml` file to `.json` with no overrides, run:
 tessera-config-migration --tomlfile="/path/to/constellation-config.toml"
 ```
 
+#### Note about `ipwhitelist`
+Unlike Constellation, Tessera does not use a separate `ipwhitelist`.  If `useWhiteList` is set to `true` in the `.json` config then the `peers` list will be used as the whitelist.  
+
+If `ipwhitelist` is provided in an existing `.TOML` config file then this will only be used to set `useWhiteList: true`; any nodes included in this list will not be added by default to the Tessera config.  Make sure to add any nodes that were only included in `ipwhitelist` to `peers` after using the utility.
+
 ## Data Migration Utility
 This utility migrates a Constellation datastore (BerkeleyDB or directory/file storage) to a Tessera compatible one (H2, SQLITE).  By default Tessera uses an H2 database, however alternatives can be configured.  See the [README](https://github.com/QuorumEngineering/tessera) for more details.
 
