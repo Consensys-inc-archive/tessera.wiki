@@ -35,7 +35,7 @@ over a public API.
 
     4. Once all recipient Tessera nodes have confirmed receipt and storage of the payload, the local node returns the hash of the encrypted payload to the Quorum node.
 
-    5. Quorum propogates the transaction hash to the network using the Ethereum P2P protocol.
+    5. Quorum propagates the transaction hash to the network using the Ethereum P2P protocol.
     
     6. A block containing this transaction hash will be created and distributed across the network.  
 
