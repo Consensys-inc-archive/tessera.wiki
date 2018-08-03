@@ -42,4 +42,4 @@ over a public API.
     7. Every Quorum node will attempt to process this transaction
         * Each Quorum node's Tessera node will look for the transaction hash in its local DB and abort if not found.
         * If found, the node will use the private key stored for that sender to decrypt the symmetric key.
-        * The symmetric key will be used to decrypt the transaction payload and store this data in it's private store DB.
+        * The symmetric key will be used to decrypt the transaction payload and store this data in its private store DB.
