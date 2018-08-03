@@ -25,7 +25,7 @@ tessera-config-migration --tomlfile="/path/to/constellation-config.toml"
 #### Note about `ipwhitelist`
 Unlike Constellation, Tessera does not use a separate `ipwhitelist`.  If `useWhiteList` is set to `true` in the `.json` config then the `peers` list will be used as the whitelist.  
 
-If `ipwhitelist` is provided in an existing `.TOML` config file then this will only be used to set `useWhiteList: true`; any nodes included in this list will not be added by default to the Tessera config.  Make sure to add any nodes that were only included in `ipwhitelist` to `peers` after using the utility.
+If `ipwhitelist` is provided in an existing `.toml` config file then this will only be used to set `useWhiteList: true`; any nodes included in this list will not be added by default to the Tessera config.  Make sure to add any nodes that were only included in `ipwhitelist` to `peers` after using the utility.
 
 #### Default values & validation
 Unless specifically overriden, either in the `.toml` or using the CLI, the following default values will be added to the generated `.json` file: 
