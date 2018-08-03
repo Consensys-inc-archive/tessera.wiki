@@ -57,7 +57,7 @@ Below is a sample configuration json showing the datatypes for each attribute:
             "asalt": "String",
             "sbox": "String"
           },
-          "type": "Enum: argon2sbox or unlocked. If unlocked is defined in config data is required. "
+          "type": "Enum: argon2sbox or unlocked. If unlocked is defined then config data is required. "
         },
         "privateKey": "String",
         "privateKeyPath": "Path",
