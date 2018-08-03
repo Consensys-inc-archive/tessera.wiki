@@ -42,6 +42,7 @@ Below is a sample configuration json showing the datatypes for each attribute:
   ],
   "keys": {
     "passwords": [],
+    "passwordFile": "Path"
     "keyData": [
       {
         "config": {
