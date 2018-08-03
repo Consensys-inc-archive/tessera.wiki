@@ -27,6 +27,37 @@ Unlike Constellation, Tessera does not use a separate `ipwhitelist`.  If `useWhi
 
 If `ipwhitelist` is provided in an existing `.TOML` config file then this will only be used to set `useWhiteList: true`; any nodes included in this list will not be added by default to the Tessera config.  Make sure to add any nodes that were only included in `ipwhitelist` to `peers` after using the utility.
 
+#### Default values & validation
+Unless specifically overriden, either in the `.toml` or using the CLI, the following default values will be added to the generated `.json` file: 
+```
+{
+   "type" : "config",
+   "useWhiteList" : false,
+   "jdbc" : {
+      "url" : "jdbc:h2:mem:tessera"
+   },
+   "server" : {
+      "hostName" : "0.0.0.0",
+      "sslConfig" : {
+         "tls" : "STRICT",
+         "generateKeyStoreIfNotExisted" : true,
+         "serverTrustCertificates" : [ ],
+         "serverTrustMode" : "TOFU",
+         "clientTrustCertificates" : [ ],
+         "clientTrustMode" : "TOFU"
+      }
+   },
+   "peer" : [ ],
+   "alwaysSendTo" : [ ]
+}
+```
+Validation is applied to the config. Messages will be printed to the terminal if the validation identifies issues with the config.  For example, if a `unixSocketFile` path is not provided then the following message will be printed:
+<pre>
+ConstraintViolationImpl{interpolatedMessage=<b>'may not be null'</b>, propertyPath=<b>unixSocketFile</b>, rootBeanClass=class com.quorum.tessera.config.Config, messageTemplate='{javax.validation.constraints.NotNull.message}'}
+</pre>
+
+Any validation violations will have to be addressed before the config can be used with Tessera.
+
 ## Data Migration Utility
 This utility migrates a Constellation datastore (BerkeleyDB or directory/file storage) to a Tessera compatible one (H2, SQLITE).  By default Tessera uses an H2 database, however alternatives can be configured.  See the [README](https://github.com/QuorumEngineering/tessera) for more details.
 
