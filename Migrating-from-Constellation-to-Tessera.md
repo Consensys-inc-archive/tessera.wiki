@@ -64,7 +64,7 @@ This utility migrates a Constellation datastore (BerkeleyDB or directory/file st
 To make running the utility commands simpler, you can first create an `alias`:
 
 ```
-alias tessera-data-migration="java -jar /somewhere/data-migration-${version}-cli.jar"
+alias tessera-data-migration="java -jar /path/to/data-migration-${version}-cli.jar"
 ```
 
 CLI help can be accessed by running:
