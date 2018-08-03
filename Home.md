@@ -4,6 +4,7 @@ For Quorum-related information see the [Quorum project repository](https://githu
 
 ## Wiki Contents
 ### [Configuration](https://github.com/QuorumEngineering/tessera/wiki/Configuration)
+* #### [Sample Configuration File](https://github.com/QuorumEngineering/tessera/wiki/Sample-Configuration-File)
 
 ### [How Tessera works](https://github.com/QuorumEngineering/tessera/wiki/How-Tessera-works)
 
