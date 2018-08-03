@@ -4,7 +4,7 @@ Quorum is an Ethereum-based distributed ledger protocol with transaction privacy
 
 ## Wiki Contents
 ### [Configuration](https://github.com/QuorumEngineering/tessera/wiki/Configuration)
-* #### [Sample Configuration File](https://github.com/QuorumEngineering/tessera/wiki/Sample-Configuration)
+* #### [Sample Configuration](https://github.com/QuorumEngineering/tessera/wiki/Sample-Configuration)
 
 ### [How Tessera works](https://github.com/QuorumEngineering/tessera/wiki/How-Tessera-works)
 
