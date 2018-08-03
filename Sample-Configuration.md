@@ -1,5 +1,5 @@
 ## Sample file
-Below is a sample configuration json showing the datatypes for each attribute:
+Below is a sample configuration json documenting the datatypes for each attribute.  Examples of config files can also be found in the codebase (e.g. [here](https://github.com/QuorumEngineering/tessera/blob/master/tessera-app/src/main/resources/config1.json)) 
 ```
 {
   "useWhiteList": boolean,
