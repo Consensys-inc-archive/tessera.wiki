@@ -6,6 +6,21 @@ A sample configuration file can be found [here](https://github.com/QuorumEnginee
 
 ## Cryptographic Keys
 Tessera uses cryptographic keys to provide transaction privacy.  You can use an existing private/public key pair or have Tessera generate a new key pair for you.
+```
+"keys": {
+  "passwords": [],
+  "passwordFile": "Path",
+  "keyData": [
+    {
+      "privateKey": "[The direct value of the private key itself]",
+      "privateKeyPath": "[Path to a file containing the information required to generate a private key. If privateKey is defined this is ignored]",
+      "publicKey": "[The direct value of the public key itself]",
+      "publicKeyPath": "[Path to a file containing the public key value. If publicKey is defined this is ignored]"
+    }
+  ]
+}
+```
+
 
 ### Using existing keys
 Existing keys can be included in `config.json` in several ways:
@@ -34,7 +49,7 @@ Existing keys can be included in `config.json` in several ways:
         ]
     }
 ```                                                                    
-* __Indirectly__ (as used in legacy implementations of Tessera):  
+* __Indirectly__:
  The private key is provided indirectly through additional config, e.g.
 ```
     "keys": {
@@ -158,64 +173,6 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
   "knownClientsFile": "[TLS known clients file for the server. This contains the fingerprints of public keys of other nodes that are allowed to connect to this one.]",
   "knownServersFile": "[TLS known servers file for the client. This contains the fingerprints of public keys of other nodes that this node has encountered.]"
 } 
-```
-
-## KeyData
-```
-"keys": {
-  "passwords": [],
-  "keyData": [
-    {
-      "privateKey": "[The direct value of the private key itself]",
-      "privateKeyPath": "[Path to a file containing the information required to generate a private key. If privateKey is defined this is ignored]",
-      "publicKey": "[The direct value of the public key itself]",
-      "publicKeyPath": "[Path to a file containing the public key value. If publicKey is defined this is ignored]"
-    }
-  ]
-}
-```
-The private key file is a json fragment containing the information required to generate a private key value, e.g.:
-```
-"config": {
-  "data": {
-    "aopts": {
-      "variant": "id",
-      "memory": 1048576,
-      "iterations": 10,
-      "parallelism": 4,
-      "version": "1.3"
-    },
-    "snonce": "x3HUNXH6LQldKtEv3q0h0hR4S12Ur9pC",
-    "asalt": "7Sem2tc6fjEfW3yYUDN/kSslKEW0e1zqKnBCWbZu2Zw=",
-    "sbox": "d0CmRus0rP0bdc7P7d/wnOyEW14pwFJmcLbdu2W3HmDNRWVJtoNpHrauA/Sr5Vxc"
-  },
-  "type": "argon2sbox"
-}
-```
-
-Alternatively, rather than providing a path to the private key file, it can be nested directly into the configuration:
-```
-"keyData": [
-  {
-    "config": {
-      "data": {
-        "aopts": {
-          "variant": "id",
-          "memory": 1048576,
-          "iterations": 10,
-          "parallelism": 4,
-          "version": "1.3"
-        },
-        "snonce": "x3HUNXH6LQldKtEv3q0h0hR4S12Ur9pC",
-        "asalt": "7Sem2tc6fjEfW3yYUDN/kSslKEW0e1zqKnBCWbZu2Zw=",
-        "sbox": "d0CmRus0rP0bdc7P7d/wnOyEW14pwFJmcLbdu2W3HmDNRWVJtoNpHrauA/Sr5Vxc"
-      },
-      "type": "argon2sbox"
-    },
-    "privateKey": "PRIVATE_KEY",
-    "publicKey": "PUBLIC_KEY"
-  }
-]
 ```
 
 ## Peers
