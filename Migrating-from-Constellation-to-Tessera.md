@@ -1,6 +1,12 @@
 # Migration Utilities
 Two utilities are included to help with migrating existing Constellation configurations and datastores for use with Tessera.  These utilites are included in the Tessera project and will be available for use after building Tessera with Maven.
 
+A full migration path would be as follows:
+1. Shut down the Constellation/Quorum nodes
+2. Perform database migration
+3. Perform configuration migration
+4. Start Tessera/Quorum nodes
+
 ## Configuration Migration Utility
 This utility will generate a Tessera compatible `.json` format configuration file from an existing Constellation `.toml` configuration file.  The `.json` file will be saved locally to be used when running Tessera.  Individual configuration parameters can be overridden during the migration process if required.
 
