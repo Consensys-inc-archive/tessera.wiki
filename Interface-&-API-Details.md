@@ -5,7 +5,7 @@
 Tessera nodes communicate with each other for:
 
 - Node/network discovery
-- Sending/Receiving encrypted payload
+- Sending/Receiving encrypted payloads
 
 The following endpoints are advertised on this interface:
 
