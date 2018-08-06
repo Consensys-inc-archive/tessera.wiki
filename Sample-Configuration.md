@@ -4,9 +4,9 @@ Below is a sample configuration json documenting the datatypes for each attribut
 {
   "useWhiteList": boolean,
   "jdbc": {
-    "url": "string",
-    "username": "string",
-    "password": "string"
+    "url": “String",
+    "username": “String",
+    "password": “String"
   },
   "server": {
     "hostName": "url e.g. http://127.0.0.1:9001/",
@@ -16,24 +16,33 @@ Below is a sample configuration json documenting the datatypes for each attribut
       "generateKeyStoreIfNotExisted": boolean,
       "serverKeyStore": "Path",
       "serverTlsKeyPath": "Path",
-      "serverTlsCertificatePath": "Path",
+      "serverTlsCertificatePath": "Path”,
+	“serverKeyStorePassword”: “String”
       "serverTrustStore": "Path",
       "serverTrustCertificates": [
         Path...
       ],
+	“serverTrustStorePassword”: “String”
       "serverTrustMode": "Enumeration: CA, TOFU, WHITELIST, CA_OR_TOFU, NONE",
       "clientKeyStore": "Path",
       "clientTlsKeyPath": "Path",
       "clientTlsCertificatePath": "Path",
-      "clientKeyStorePassword": "string",
+      "clientKeyStorePassword": “String",
       "clientTrustStore": "Path",
       "clientTrustCertificates": [
         Path...
       ],
+	“clientTrustStorePassword”: “String”
       "clientTrustMode": "Enumeration: CA, TOFU, WHITELIST, CA_OR_TOFU, NONE",
       "knownClientsFile": "Path",
       "knownServersFile": "Path"
     }
+	“influxConfig” {
+		“hostName”: "url e.g. http://127.0.0.1:9090/“,
+		“port”: int,
+		“pushIntervalInSecs”: int,
+		“dbName”: “String”
+	}
   },
   "peer": [
     {
@@ -41,7 +50,9 @@ Below is a sample configuration json documenting the datatypes for each attribut
     }
   ],
   "keys": {
-    "passwords": [],
+    "passwords": [
+		“String”…
+	],
     "passwordFile": "Path"
     "keyData": [
       {
@@ -52,11 +63,13 @@ Below is a sample configuration json documenting the datatypes for each attribut
               "memory": int,
               "iterations": int,
               "parallelism": int,
-              "version": "decimal string"
+              "version": "decimal string”
             },
+			“bytes”: “String”,
             "snonce": "String",
             "asalt": "String",
-            "sbox": "String"
+            "sbox": "String”,
+			“password”: “String”
           },
           "type": "Enum: argon2sbox or unlocked. If unlocked is defined then config data is required. "
         },
@@ -67,7 +80,7 @@ Below is a sample configuration json documenting the datatypes for each attribut
       }
     ]
   },
-  "alwaysSendTo": [],
+  "alwaysSendTo": [], 
   "unixSocketFile": "Path"
 }
 ```
