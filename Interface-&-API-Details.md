@@ -56,7 +56,7 @@ The following endpoints are advertised on this interface:
 
 **`receiveraw`** - _Receive transaction bytestring_ 
 
-- Receive decrypted bytestring of the transaction payload from Tessera to Quorum for transations it is party to.
+- Receive decrypted bytestring of the transaction payload from Tessera to Quorum for transactions it is party to.
 
 **`delete`** - _Delete a transaction_ 
 
