@@ -94,3 +94,11 @@ For dir storage:
 ```
 tessera-data-migration -storetype dir -inputpath /path/to/dir
 ```
+
+The output file should then be placed in a location of your choosing that corresponds to the location specified in the configuration file (without any file extension), i.e.
+
+```
+"jdbc": {
+    "url": "jdbc:h2:./c1/migratedfile;MODE=Oracle;TRACE_LEVEL_SYSTEM_OUT=0"
+}
+```
