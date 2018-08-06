@@ -104,6 +104,8 @@ tessera-data-migration -storetype dir -inputpath /path/to/dir
 #### After migration
 The output file should then be placed in a location of your choosing that corresponds to the location specified in the configuration file (without any file extension), i.e.
 
+Note: the migrated database is migrated without user credentials, so if using the file directly then the username and password should not be specified in the configuration.
+
 ```
 "jdbc": {
     "url": "jdbc:h2:./c1/migratedfile;MODE=Oracle;TRACE_LEVEL_SYSTEM_OUT=0"
