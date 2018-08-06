@@ -95,7 +95,7 @@ For dir storage:
 tessera-data-migration -storetype dir -inputpath /path/to/dir
 ```
 
-The output file should then be placed in a location of your choosing that corresponds to the location specified in the configuration file (without any file extension), i.e.
+If the output is the database file itself (as opposed to INSERT statements for server databases), then the output file should then be placed in a location of your choosing that corresponds to the location specified in the configuration file (without any file extension), i.e.
 
 ```
 "jdbc": {
