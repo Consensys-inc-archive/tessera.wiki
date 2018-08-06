@@ -2,7 +2,8 @@ Development on Tessera will continue and will include performance and resiliency
 
   * Providing an internal cluster of Tessera nodes for heightened recoverability
 
-  * Integration with key management tools for password protection (private/public keys, key store/trust store)
+  * Integration with key management tools for password protection (private/public keys, key store/trust store) or
+    use jasypt for password encryption and storing the key securely.
   
   * Continue with transaction processing even if the recipient node is down
   
