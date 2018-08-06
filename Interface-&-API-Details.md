@@ -52,7 +52,7 @@ The following endpoints are advertised on this interface:
 
 **`sendraw`** - _Send transaction bytestring_
 
-- Send transaction payload bytestring from Quorum to Tessera node. Tessera send transaction hash in the response back. 
+- Send transaction payload bytestring from Quorum to Tessera node. Tessera sends the transaction hash in the response back. 
 
 **`receiveraw`** - _Receive transaction bytestring_ 
 
