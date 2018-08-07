@@ -38,7 +38,7 @@ Below is a sample configuration json documenting the datatypes for each attribut
       "knownServersFile": "Path"
     },
     "influxConfig": {
-      "hostName": "url e.g. http://127.0.0.1:9090/",
+      "hostName": "url e.g. http://hostname",
       "port": "int",
       "pushIntervalInSecs": "int",
       "dbName": "String"
