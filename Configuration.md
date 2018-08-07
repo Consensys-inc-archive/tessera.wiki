@@ -93,36 +93,23 @@ Existing keys can be included in `config.json` in several ways:
 ```
 
 ### Generating keys
-If keys do not already exist they can be generated using the `-keygen` option. 
+If keys do not already exist they can be generated using the `-keygen -filename` option. 
 
 ```
-tessera -configfile config.json -keygen /path/to/config1 /path/to/config2
+tessera -configfile config.json -keygen -filename /path/to/key1,/path/to/key2
 ```
 
-Where `/path/to/config*` are configuration files used in the creation of private keys.  Example configs include:
-* Plaintext key:
-```
-{
-    "type": "unlocked"
-}
-```
 
-*  Password protected key:
+Where `/path/to/key*` are file locations in which to say the keys with appropriate file extensions.
+e.g.
 ```
-{ 
-    "data": {
-        "aopts": {
-            "variant": "id",
-            "memory": 1048576,
-            "iterations": 10,
-            "parallelism": 4,
+tessera -configfile config.json -keygen -filename /path/to/key1
+```
+will create two files, one public key location at /path/to/key1.pub, and one private key located at /path/to/key1.key
 
-        },
-        "password": "passwordToUse",
-    },
-    "type": "argon2sbox"
-}
-```
+Not providing any filenames will create one set of keys with only the file extensions in the current working directory (i.e. "./.pub" and "./.key")
+
+If you wish to encrypt the private key with a password, this is prompted for on the console, and the password is not saved anywhere (but must be added to the configuration else the key can't be unencrypted).
 
 ## Whitelist
 If set to true, the `peers` list will be used as the whitelisted urls for the Tessera node:
