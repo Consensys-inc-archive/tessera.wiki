@@ -110,9 +110,9 @@ will create two files, one public key location at /path/to/key1.pub, and one pri
 If you wish to encrypt the private key with a password, this is prompted for on the console, and the password is not saved anywhere (but must be added to the configuration else the key can't be unencrypted).
 
 The following options are available:
-tessera -keygen      (create two files ".key" and ".pub")
-tessera -keygen -filename (create two files ".key" and ".pub")
-tessera -keygen -filename name1   (create two files "name1.key" and "name1.pub")
+- tessera -keygen      (create two files ".key" and ".pub")
+- tessera -keygen -filename (create two files ".key" and ".pub")
+- tessera -keygen -filename name1   (create two files "name1.key" and "name1.pub")
 
 ## Whitelist
 If set to true, the `peers` list will be used as the whitelisted urls for the Tessera node:
