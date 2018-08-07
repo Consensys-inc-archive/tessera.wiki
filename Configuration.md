@@ -252,6 +252,25 @@ A sample config for CA trust mode
        }
 ```
 
+Below are sample config if .pem file format are preferred. Please note that _**generateKeyStoreIfNotExisted**_ will need to be set to false. Otherwise application will try to generate jks keystore as priority.
+
+```
+        "sslConfig" : {
+            "tls" : "STRICT",
+            "generateKeyStoreIfNotExisted" : "false",
+            "serverTlsKeyPath" : "server-key.pem",
+            "serverTlsCertificatePath" : "server-cert.pem",
+            "serverTrustCertificates" : ["server-trust.pem"]
+            "serverTrustMode" : "CA",
+            "clientTlsKeyPath" : "client-key.pem",
+            "clientTlsCertificatePath" : "client-cert.pem",
+            "clientTrustCertificates" : ["client-trust.pem"]
+            "clientTrustMode" : "TOFU",
+            "knownClientsFile" : "knownClients",
+            "knownServersFile" : "knownServers"
+        }
+```
+
 
 ## Peers
 A list of URLs used by Tessera to communicate with other nodes.  Peer info is shared between nodes during runtime, but at least 1 URL must be provided so that the node can begin communications with the network.
