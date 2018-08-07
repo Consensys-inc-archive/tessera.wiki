@@ -229,6 +229,28 @@ A sample piece of config for WHITELIST trust mode
         }
 ```
 
+For CA trust mode, only nodes with a valid certificate and chain of trust are allowed to connect. For this trust mode, trust stores that contain list of trust certificates are mandatory and need to be provided.
+
+A sample config for CA trust mode
+
+```
+       "sslConfig" : {
+           "tls" : "STRICT",
+           "generateKeyStoreIfNotExisted" : "true",
+           "serverKeyStore" : "server-keystore",
+           "serverKeyStorePassword" : "tessera",
+           "serverTrustStore" : "server-truststore",
+           "serverTrustStorePassword" : "tessera",
+           "serverTrustMode" : "CA",
+           "clientKeyStore" : "client-keystore",
+           "clientKeyStorePassword" : "tessera",
+           "clientTrustStore" : "client-truststore",
+           "clientTrustStorePassword" : "tessera",
+           "clientTrustMode" : "CA",
+           "knownClientsFile" : "knownClients",
+           "knownServersFile" : "knownServers"
+       }
+```
 
 
 ## Peers
