@@ -111,6 +111,9 @@ Not providing any filenames will create one set of keys with only the file exten
 
 If you wish to encrypt the private key with a password, this is prompted for on the console, and the password is not saved anywhere (but must be added to the configuration else the key can't be unencrypted).
 
+Note: both "-keygen" (to indicate you want to generate keys) and "-filename" (to specify the key file locations) must be set to generate keys.
+Not doing so will cause the application to not generate new keys, but otherwise run the same.
+
 ## Whitelist
 If set to true, the `peers` list will be used as the whitelisted urls for the Tessera node:
 ```
