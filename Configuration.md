@@ -179,14 +179,41 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
   }
 }
 ```
+### SSL Config - How-to
 
 Communications via TLS/SSL can be enabled by setting **_tls_** flag to STRICT. If the value is set to OFF, the rest of the ssl configurations will not be considered.
 
-When SSL is enabled, each node will need to have keystores defined for both client side and server side. These files can be generated if not existed already - if value of the property **_generateKeyStoreIfNotExisted_** is set to true. The values of **_serverKeyStore_** and **_clientKeyStore_** will be used as location+filename for these generated files. Please note the generated files will be jks format.
+When SSL is enabled, each node will need to have keystores defined for both client side and server side. These files can be generated if not existed already - if value of the property **_generateKeyStoreIfNotExisted_** is set to true. The values of **_serverKeyStore_** and **_clientKeyStore_** will be used as location+filename for these generated files, with keystore passwords given in _**serverKeyStorePassword**_ and _**clientKeyStorePassword**_ accordingly . Please note the generated files will be jks format.
 
 Keys and certificates using .pem format can also be used if preferred. Paths to key and certificate can be provided using **_serverTlsKeyPath_** and _**serverTlsCertificatePath**_ (for server-side config) and **_clientTlsKeyPath_** and **_clientTlsCertificatePath_** (for client-side config).
 
 Please note java keystore (**_serverKeyStore_** and **_clientKeyStore_**) will always be used as priority if there is a value so if .pem files are preferred method please leave out those keystores properties.
+
+Trust Mode for both client and server will also have to be specified. A few trust modes supported include TOFU, WHITELIST, CA, CA_OR_TOFU, and NONE.
+
+For TOFU - (Trust-on-first-use), only the first node that connects identifying as a certain host will be allowed to connect as the same host in the future. When connect for the first time, the host and its certificate will be added to _**knownClientsFile**_ (for server), or _**knownServersFile**_ (for client). These files will be generated if not already existed, using the values specified in _**knownClientsFile**_ and _**knownServersFile**_
+Below are a sample piece of config for TOFU trust mode
+
+```
+        "sslConfig" : {
+            "tls" : "STRICT",
+            "generateKeyStoreIfNotExisted" : "true",
+            "serverKeyStore" : "./server-keystore",
+            "serverKeyStorePassword" : "tessera",
+            "serverTrustStore" : "/server-truststore",
+            "serverTrustStorePassword" : "tessera",
+            "serverTrustMode" : "TOFU",
+            "clientKeyStore" : "./client-keystore",
+            "clientKeyStorePassword" : "tessera",
+            "clientTrustStore" : "./client-truststore",
+            "clientTrustStorePassword" : "tessera",
+            "clientTrustMode" : "TOFU",
+            "knownClientsFile" : "./knownClients",
+            "knownServersFile" : "./knownServers"
+        }
+```
+
+
 
 
 ## Peers
