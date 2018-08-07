@@ -278,13 +278,13 @@ A list of URLs used by Tessera to communicate with other nodes.  Peer info is sh
 ```
 "peer": [
   {
-    "url": "http://myhost.com:9000/"
+    "url": "http://myhost.com:9000"
   },
   {
-    "url": "http://myhost.com:9001/"
+    "url": "http://myhost.com:9001"
   },
   {
-    "url": "http://myhost.com:9002/"
+    "url": "http://myhost.com:9002"
   }
 ]
 ```
