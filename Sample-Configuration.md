@@ -62,8 +62,7 @@ Below is a sample configuration json documenting the datatypes for each attribut
               "variant": "Enum : id,d or i",
               "memory": "int",
               "iterations": "int",
-              "parallelism": "int",
-              "version": "decimal string"
+              "parallelism": "int"
             },
             "bytes": "String",
             "snonce": "String",
