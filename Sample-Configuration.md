@@ -79,7 +79,9 @@ Below is a sample configuration json documenting the datatypes for each attribut
       }
     ]
   },
-  "alwaysSendTo": [],
+  "alwaysSendTo": [
+     "String"...
+  ],
   "unixSocketFile": "Path"
 }
 ```
