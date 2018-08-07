@@ -198,21 +198,36 @@ Below are a sample piece of config for TOFU trust mode
         "sslConfig" : {
             "tls" : "STRICT",
             "generateKeyStoreIfNotExisted" : "true",
-            "serverKeyStore" : "./server-keystore",
+            "serverKeyStore" : "server-keystore",
             "serverKeyStorePassword" : "tessera",
-            "serverTrustStore" : "/server-truststore",
-            "serverTrustStorePassword" : "tessera",
             "serverTrustMode" : "TOFU",
-            "clientKeyStore" : "./client-keystore",
+            "clientKeyStore" : "client-keystore",
             "clientKeyStorePassword" : "tessera",
-            "clientTrustStore" : "./client-truststore",
-            "clientTrustStorePassword" : "tessera",
             "clientTrustMode" : "TOFU",
-            "knownClientsFile" : "./knownClients",
-            "knownServersFile" : "./knownServers"
+            "knownClientsFile" : "knownClients",
+            "knownServersFile" : "knownServers"
         }
 ```
 
+For WHITELIST trust mode, only nodes that have previously connected to this node and been added to the knownClients file will be allowed to connect, and this node will only allow making connections to the nodes that have been added to knownServers file. This trust mode will not add any new entries to knownClients or knownServers file.
+With this trust mode, the whitelist file is mandatory and needs to be provided (knownClientsFile and knownServersFile).
+
+A sample piece of config for WHITELIST trust mode
+
+```
+        "sslConfig" : {
+            "tls" : "STRICT",
+            "generateKeyStoreIfNotExisted" : "true",
+            "serverKeyStore" : "server-keystore",
+            "serverKeyStorePassword" : "tessera",
+            "serverTrustMode" : "WHITELIST",
+            "clientKeyStore" : "client-keystore",
+            "clientKeyStorePassword" : "tessera",
+            "clientTrustMode" : "WHITELIST",
+            "knownClientsFile" : "knownClients",
+            "knownServersFile" : "knownServers"
+        }
+```
 
 
 
