@@ -152,8 +152,8 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
 ```
 {
   "sslConfig": {
-    "tls": "[Authentication mode : OFF,STRICT]",
-    "generateKeyStoreIfNotExisted": "[boolean: Create keystore if it doesn't exist. Only works for jks, not pem.]",
+    "tls": "[Authentication mode : OFF,STRICT. If the value is set to OFF, the rest of the ssl configurations will not be considered. Use STRICT value to have TLS switched on.]",
+    "generateKeyStoreIfNotExisted": "[boolean: Create keystore if it doesn't exist. Only works for jks, not pem. If this flag is set to false, the jks keystores need to be provided (or Key and Certificate if using .pem files)]",
     "serverKeyStore": "[Path to server keystore]",
     "serverTlsKeyPath": "[Path to server TLS key path]",
     "serverTlsCertificatePath": "[Path to server TLS cert path]",
