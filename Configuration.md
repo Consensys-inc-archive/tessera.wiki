@@ -153,7 +153,7 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
 {
   "sslConfig": {
     "tls": "[Authentication mode : OFF,STRICT]",
-    "generateKeyStoreIfNotExisted": "[boolean: Create keystore if it doesn't exist. Only works for jks, not pem. If this flag is set to false, the jks keystores need to be provided (or Key and Certificate if using .pem files)]",
+    "generateKeyStoreIfNotExisted": "[boolean]",
     "serverKeyStore": "[Path to server keystore]",
     "serverTlsKeyPath": "[Path to server TLS key path]",
     "serverTlsCertificatePath": "[Path to server TLS cert path]",
@@ -180,9 +180,13 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
 }
 ```
 
-Communications via TLS/SSL can be enabled by setting _tls_ flag to STRICT. If the value is set to OFF, the rest of the ssl configurations will not be considered.
+Communications via TLS/SSL can be enabled by setting **_tls_** flag to STRICT. If the value is set to OFF, the rest of the ssl configurations will not be considered.
 
-When SSL is enabled, each node will need to have keystores defined for client side and server side. These files can be auto generated if value of property _generateKeyStoreIfNotExisted_ is set to true. The values of _serverKeyStore_ and _clientKeyStore_ will be used as location+filename for these generated files
+When SSL is enabled, each node will need to have keystores defined for both client side and server side. These files can be generated if not existed already - if value of the property **_generateKeyStoreIfNotExisted_** is set to true. The values of **_serverKeyStore_** and **_clientKeyStore_** will be used as location+filename for these generated files. Please note the generated files will be jks format.
+
+Keys and certificates using .pem format can also be used if preferred. Paths to key and certificate can be provided using **_serverTlsKeyPath_** and _**serverTlsCertificatePath**_ (for server-side config) and **_clientTlsKeyPath_** and **_clientTlsCertificatePath_** (for client-side config).
+
+Please note java keystore (**_serverKeyStore_** and **_clientKeyStore_**) will always be used as priority if there is a value so if .pem files are preferred method please leave out those keystores properties.
 
 
 ## Peers
