@@ -152,7 +152,7 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
 ```
 {
   "sslConfig": {
-    "tls": "[Authentication mode : OFF,STRICT. If the value is set to OFF, the rest of the ssl configurations will not be considered. Use STRICT value to have TLS switched on.]",
+    "tls": "[Authentication mode : OFF,STRICT]",
     "generateKeyStoreIfNotExisted": "[boolean: Create keystore if it doesn't exist. Only works for jks, not pem. If this flag is set to false, the jks keystores need to be provided (or Key and Certificate if using .pem files)]",
     "serverKeyStore": "[Path to server keystore]",
     "serverTlsKeyPath": "[Path to server TLS key path]",
@@ -179,6 +179,11 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
   }
 }
 ```
+
+Communications via TLS/SSL can be enabled by setting _tls_ flag to STRICT. If the value is set to OFF, the rest of the ssl configurations will not be considered.
+
+When SSL is enabled, each node will need to have keystores defined for client side and server side. These files can be auto generated if value of property _generateKeyStoreIfNotExisted_ is set to true. The values of _serverKeyStore_ and _clientKeyStore_ will be used as location+filename for these generated files
+
 
 ## Peers
 A list of URLs used by Tessera to communicate with other nodes.  Peer info is shared between nodes during runtime, but at least 1 URL must be provided so that the node can begin communications with the network.
