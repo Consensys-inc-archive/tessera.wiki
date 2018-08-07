@@ -150,29 +150,34 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
 
 ## SSL
 ```
-"sslConfig": {
-  "tls": "[Authentication mode : OFF,STRICT]",
-  "generateKeyStoreIfNotExisted": "[boolean: Create keystore if it doesn't exist. Only works for jks, not pem.]",
-  "serverKeyStore": "[Path to server keystore]",
-  "serverTlsKeyPath": "[Path to server TLS key path]",
-  "serverTlsCertificatePath": "[Path to server TLS cert path]",
-  "serverTrustStore": "[Server trust store path]",
-  "serverTrustCertificates": [
-    "[Array of truststore certificates if no truststore is defined.]"
-  ],
-  "serverTrustMode": "[Possible values: CA, TOFU, WHITELIST, CA_OR_TOFU, NONE]",
-  "clientKeyStore": "[Path to client keystore. The keystore that is used when communicating to other nodes.]",
-  "clientTlsKeyPath": "[Path to client TLS Key]",
-  "clientTlsCertificatePath": "[Path to client TLS cert]",
-  "clientKeyStorePassword": "[Password required for client KeyStore]",
-  "clientTrustStore": "[Path to client TrustStore]",
-  "clientTrustCertificates": [
-    "[Array of truststore certificates if no truststore is defined.]"
-  ],
-  "clientTrustMode": "[Possible values: CA, TOFU, WHITELIST, CA_OR_TOFU, NONE]",
-  "knownClientsFile": "[TLS known clients file for the server. This contains the fingerprints of public keys of other nodes that are allowed to connect to this one.]",
-  "knownServersFile": "[TLS known servers file for the client. This contains the fingerprints of public keys of other nodes that this node has encountered.]"
-} 
+{
+  "sslConfig": {
+    "tls": "[Authentication mode : OFF,STRICT]",
+    "generateKeyStoreIfNotExisted": "[boolean: Create keystore if it doesn't exist. Only works for jks, not pem.]",
+    "serverKeyStore": "[Path to server keystore]",
+    "serverTlsKeyPath": "[Path to server TLS key path]",
+    "serverTlsCertificatePath": "[Path to server TLS cert path]",
+    "serverKeyStorePassword": "[Password required for server KeyStore]",
+    "serverTrustStore": "[Server trust store path]",
+    "serverTrustCertificates": [
+      "[Array of truststore certificates if no truststore is defined.]"
+    ],
+    "serverTrustStorePassword": "[Password required for servery trust store]",
+    "serverTrustMode": "[Possible values: CA, TOFU, WHITELIST, CA_OR_TOFU, NONE]",
+    "clientKeyStore": "[Path to client keystore. The keystore that is used when communicating to other nodes.]",
+    "clientTlsKeyPath": "[Path to client TLS Key]",
+    "clientTlsCertificatePath": "[Path to client TLS cert]",
+    "clientKeyStorePassword": "[Password required for client KeyStore]",
+    "clientTrustStore": "[Path to client TrustStore]",
+    "clientTrustCertificates": [
+      "[Array of truststore certificates if no truststore is defined.]"
+    ],
+    "clientTrustStorePassword": "[Password required for client trust store]",
+    "clientTrustMode": "[Possible values: CA, TOFU, WHITELIST, CA_OR_TOFU, NONE]",
+    "knownClientsFile": "[TLS known clients file for the server. This contains the fingerprints of public keys of other nodes that are allowed to connect to this one.]",
+    "knownServersFile": "[TLS known servers file for the client. This contains the fingerprints of public keys of other nodes that this node has encountered.]"
+  }
+}
 ```
 
 ## Peers
@@ -195,4 +200,15 @@ A list of URLs used by Tessera to communicate with other nodes.  Peer info is sh
 Path to the Unix domain socket file used to communicate between Quorum and Tessera.
 ```
 "unixSocketFile" : "/path/to/somename.ipc"
+```
+
+## InfluxDB Config
+Configuration details to allow Tessera to record monitoring data to a running InfluxDB instance.
+```
+"influxConfig": {
+  "hostName": "[Hostname of Influx instance]",
+  "port": "[Port of Influx instance]",
+  "pushIntervalInSecs": "[How often to push data to InfluxDB]",
+  "dbName": "[Name of InfluxDB]"
+}
 ```
