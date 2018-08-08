@@ -103,7 +103,7 @@ For dir storage:
 tessera-data-migration -storetype dir -inputpath /path/to/dir
 ```
 
-### Database usernames and passwords
+#### Database usernames and passwords
 If you want to set a username and password on the migrated database, you must specify this using the following options:
 
 ```
