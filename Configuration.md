@@ -93,26 +93,32 @@ Existing keys can be included in `config.json` in several ways:
 ```
 
 ### Generating keys
-If keys do not already exist they can be generated using the `-keygen -filename` option. 
+If keys do not already exist they can be generated using the `-keygen` option.  By default, a single public/private key pair (`.pub` and `.key`) will be generated in the current directory.  To specify a different location and different name use the `-filepath` option.  Multiple keys can be generated simultaneously by providing multiple, comma-separated, filepaths.  
 
-```
-tessera -configfile config.json -keygen -filename /path/to/key1,/path/to/key2
-```
+Generated private keys can be encrypted with a password.  This is prompted for on the console during key generation.  The password is not saved anywhere but must be added to the configuration else the key will not be able to be decrypted.  Passwords can be added to the json config either inline using `"passwords":[]`, or stored in an external file that is referenced by `"passwordFile": "Path"`.  Note that the number of arguments/file-lines provided must equal the total number of private keys.  For example, if there are 3 total keys and the second is not password secured, the 2nd argument/line must be blank or contain dummy data.
 
+Key generation can be used in multiple ways:
 
-Where `/path/to/key*` are file locations in which to say the keys with appropriate file extensions.
-e.g.
-```
-tessera -configfile config.json -keygen -filename /path/to/key1
-```
-will create two files, one public key location at /path/to/key1.pub, and one private key located at /path/to/key1.key
+* A configfile with no key data (i.e. `"keyData": []`) can be provided in conjunction with the `-keygen` option.  Keys will be generated, added to the provided config and used to start Tessera.  For example:
 
-If you wish to encrypt the private key with a password, this is prompted for on the console, and the password is not saved anywhere (but must be added to the configuration else the key can't be unencrypted).
+  ```
+  tessera -configfile config.json -keygen
+  ```
+  ```
+  tessera -configfile config.json -keygen -filename /path/to/key1,/path/to/key2
+  ```
+  In the first example, `.pub` and `.key` will be created.  In the second example, the following keys will be created: `/path/to/key1.pub`, `/path/to/key1.key`, `/path/to/key2.pub` and `/path/to/key2.key`.
 
-The following options are available:
-- tessera -keygen      (create two files ".key" and ".pub")
-- tessera -keygen -filename (create two files ".key" and ".pub")
-- tessera -keygen -filename name1   (create two files "name1.key" and "name1.pub")
+  In both examples,  the generated key data will be combined with `config.json` and used to start Tessera.  The updated json will be printed to the console.  Note that this does not make any changes to the `config.json` file itself.
+
+* With no configfile.  This will generate keys for use later and save with the default name and location or with a user-specified name and location by adding the `-filename` option.
+
+  ```
+  tessera -keygen
+  ```
+  ```
+  tessera -keygen -filename /path/to/key1,/path/to/key2
+  ```
 
 ## Whitelist
 If set to true, the `peers` list will be used as the whitelisted urls for the Tessera node:
