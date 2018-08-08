@@ -99,7 +99,7 @@ Generated private keys can be encrypted with a password.  This is prompted for o
 
 Key generation can be used in multiple ways:
 
-* A configfile with no key data (i.e. `"keyData": []`) can be provided in conjunction with the `-keygen` option.  Keys will be generated, added to the provided config and used to start Tessera.  For example:
+* A configfile can be provided in conjunction with the `-keygen` option.  Keys will be generated, added to the provided config and used to start Tessera.  This works with config that already contains keys or does not contain any `keyData`.  For example:
 
   ```
   tessera -configfile config.json -keygen
