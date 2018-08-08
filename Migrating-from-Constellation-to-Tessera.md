@@ -82,6 +82,8 @@ usage: tessera-data-migration
 -inputpath <PATH>    Path to input file or directory
 -outputfile <PATH>   Path to output file
 -storetype <TYPE>    Store type i.e. bdb, dir
+-dbuser              Set a username on the migrated database (only applies to H2)
+-dbpass              Set a password for the specified user (only applies to H2)
 ```
 
 #### Migrating BerkeleyDB (bdb)
@@ -100,6 +102,22 @@ For dir storage:
 ```
 tessera-data-migration -storetype dir -inputpath /path/to/dir
 ```
+
+### Database usernames and passwords
+If you want to set a username and password on the migrated database, you must specify this using the following options:
+
+```
+tessera-data-migration -dbuser <username> -dbpass <password>
+```
+
+If you do not wish to set a username and password on the migrated database, you must explicitly say so by specifying the arguments without parameters, i.e.
+
+```
+tessera-data-migration -dbuser -dbpass
+```
+
+Note also that even though SQLite does not have the concept of usernames and passwords, you must still specify at least the empty configuration.
+
 
 #### After migration
 The output file should then be placed in a location of your choosing that corresponds to the location specified in the configuration file (without any file extension), i.e.
