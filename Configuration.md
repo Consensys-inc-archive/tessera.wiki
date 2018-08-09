@@ -120,6 +120,23 @@ Key generation can be used in multiple ways:
   tessera -keygen -filename /path/to/key1,/path/to/key2
   ```
 
+Tessera uses Argon2 in the process of encrypting private keys. There are default options, but if you wish to override the default options, you may provide the overrides by specifying an override file as such:
+```
+tessera -keygen -filename /path/to/key1 -keygenconfig /path/to/argonoptions.json
+```
+
+The options file should have the following format, and all options should be present, with the below being the set of default options used:
+```
+{
+    "variant": "id",
+    "memory": 1048576,
+    "iterations": 10,
+    "parallelism": 4
+}
+```
+
+You can read what the varying options mean on the [Argon2 Github page](https://github.com/P-H-C/phc-winner-argon2).
+
 ## Whitelist
 If set to true, the `peers` list will be used as the whitelisted urls for the Tessera node:
 ```
