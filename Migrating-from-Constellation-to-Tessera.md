@@ -1,68 +1,11 @@
 # Migration Utilities
-Two utilities are included to help with migrating existing Constellation configurations and datastores for use with Tessera.  These utilites are included in the Tessera project and will be available for use after building Tessera with Maven.
+Two utilities are included to help with migrating existing Constellation configurations and datastores for use with Tessera.  These utilites are included in the Tessera project and are available for use after building Tessera with Maven.
 
-A full migration path would be as follows:
+A full migration workflow would be as follows:
 1. Shut down the Constellation/Quorum nodes
 2. Perform database migration
 3. Perform configuration migration
 4. Start Tessera/Quorum nodes
-
-## Configuration Migration Utility
-This utility will generate a Tessera compatible `.json` format configuration file from an existing Constellation `.toml` configuration file.  The `.json` file will be saved locally to be used when running Tessera.  Individual configuration parameters can be overridden during the migration process if required.
-
-To make running the utility commands simpler, you can first create an `alias`:
-
-```
-alias tessera-config-migration="java -jar /path/to/config-migration-${version}-cli.jar"
-```
-
-Most of the Constellation configuration command line parameters are supported.  For details of the Constellation configuration see the [Constellation documentation](https://github.com/jpmorganchase/constellation).
-
-To see the CLI help which provides details on overriding specific configuration items from a `.toml` file, run:
-```
-tessera-config-migration help
-```
-
-To migrate a `.toml` file to `.json` with no overrides, run:
-```
-tessera-config-migration --tomlfile="/path/to/constellation-config.toml"
-```
-
-#### Note about `ipwhitelist`
-Unlike Constellation, Tessera does not use a separate `ipwhitelist`.  If `useWhiteList` is set to `true` in the `.json` config then the `peers` list will be used as the whitelist.  
-
-If `ipwhitelist` is provided in an existing `.toml` config file then this will only be used to set `useWhiteList: true`; any nodes included in this list will not be added by default to the Tessera config.  Make sure to add any nodes that were only included in `ipwhitelist` to `peers` after using the utility.
-
-#### Default values & validation
-Unless specifically overriden, either in the `.toml` or using the CLI, the following default values will be added to the generated `.json` file: 
-```
-{
-   "type" : "config",
-   "useWhiteList" : false,
-   "jdbc" : {
-      "url" : "jdbc:h2:mem:tessera"
-   },
-   "server" : {
-      "hostName" : "0.0.0.0",
-      "sslConfig" : {
-         "tls" : "STRICT",
-         "generateKeyStoreIfNotExisted" : true,
-         "serverTrustCertificates" : [ ],
-         "serverTrustMode" : "TOFU",
-         "clientTrustCertificates" : [ ],
-         "clientTrustMode" : "TOFU"
-      }
-   },
-   "peer" : [ ],
-   "alwaysSendTo" : [ ]
-}
-```
-Validation is applied to the config. Messages will be printed to the terminal if the validation identifies issues with the config.  For example, if a `unixSocketFile` path is not provided then the following message will be printed:
-<pre>
-ConstraintViolationImpl{interpolatedMessage=<b>'may not be null'</b>, propertyPath=<b>unixSocketFile</b>, rootBeanClass=class com.quorum.tessera.config.Config, messageTemplate='{javax.validation.constraints.NotNull.message}'}
-</pre>
-
-Any validation violations will have to be addressed before the config can be used with Tessera.
 
 ## Data Migration Utility
 This utility migrates a Constellation datastore (BerkeleyDB or directory/file storage) to a Tessera compatible one (H2, SQLITE).  By default Tessera uses an H2 database, however alternatives can be configured.  See the [README](https://github.com/QuorumEngineering/tessera) for more details.
@@ -70,7 +13,7 @@ This utility migrates a Constellation datastore (BerkeleyDB or directory/file st
 To make running the utility commands simpler, you can first create an `alias`:
 
 ```
-alias tessera-data-migration="java -jar /path/to/data-migration-${version}-cli.jar"
+alias tessera-data-migration="java -jar /path/to/tessera/data-migration/target/data-migration-${version}-cli.jar"
 ```
 
 CLI help can be accessed by running:
@@ -131,3 +74,60 @@ Note: the migrated database is migrated without user credentials, so if using th
 ```
 
 The Constellation files are no longer used, and can be cleaned up or left alone.
+
+## Configuration Migration Utility
+This utility will generate a Tessera compatible `.json` format configuration file from an existing Constellation `.toml` configuration file.  The `.json` file will be saved locally to be used when running Tessera.  Individual configuration parameters can be overridden during the migration process if required.
+
+To make running the utility commands simpler, you can first create an `alias`:
+
+```
+alias tessera-config-migration="java -jar /path/to/tessera/config-migration/target/config-migration-${version}-cli.jar"
+```
+
+Most of the Constellation configuration command line parameters are supported.  For details of the Constellation configuration see the [Constellation documentation](https://github.com/jpmorganchase/constellation).
+
+To see the CLI help which provides details on overriding specific configuration items from a `.toml` file, run:
+```
+tessera-config-migration help
+```
+
+To migrate a `.toml` file to `.json` with no overrides, run:
+```
+tessera-config-migration --tomlfile="/path/to/constellation-config.toml"
+```
+
+#### Note about `ipwhitelist`
+Unlike Constellation, Tessera does not use a separate `ipwhitelist`.  If `useWhiteList` is set to `true` in the `.json` config then the `peers` list will be used as the whitelist.  
+
+If `ipwhitelist` is provided in an existing `.toml` config file then this will only be used to set `useWhiteList: true`; any nodes included in this list will not be added by default to the Tessera config.  Make sure to add any nodes that were only included in `ipwhitelist` to `peers` after using the utility.
+
+#### Default values & validation
+Unless specifically overriden, either in the `.toml` or using the CLI, the following default values will be added to the generated `.json` file: 
+```
+{
+   "type" : "config",
+   "useWhiteList" : false,
+   "jdbc" : {
+      "url" : "jdbc:h2:mem:tessera"
+   },
+   "server" : {
+      "hostName" : "0.0.0.0",
+      "sslConfig" : {
+         "tls" : "STRICT",
+         "generateKeyStoreIfNotExisted" : true,
+         "serverTrustCertificates" : [ ],
+         "serverTrustMode" : "TOFU",
+         "clientTrustCertificates" : [ ],
+         "clientTrustMode" : "TOFU"
+      }
+   },
+   "peer" : [ ],
+   "alwaysSendTo" : [ ]
+}
+```
+Validation is applied to the config. Messages will be printed to the terminal if the validation identifies issues with the config.  For example, if a `unixSocketFile` path is not provided then the following message will be printed:
+<pre>
+ConstraintViolationImpl{interpolatedMessage=<b>'may not be null'</b>, propertyPath=<b>unixSocketFile</b>, rootBeanClass=class com.quorum.tessera.config.Config, messageTemplate='{javax.validation.constraints.NotNull.message}'}
+</pre>
+
+Any validation violations will have to be addressed before the config can be used with Tessera.
