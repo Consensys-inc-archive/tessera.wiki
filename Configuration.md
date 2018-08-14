@@ -2,7 +2,7 @@
 
 A `.json` configuration file detailing database, server and network peer information must be provided using the `-configfile` command line property.  
 
-A sample configuration file can be found [here](https://github.com/QuorumEngineering/tessera/wiki/Sample-Configuration).
+A sample configuration file can be found [here](Sample-Configuration).
 
 ## Cryptographic Keys
 Tessera uses cryptographic keys to provide transaction privacy.  You can use an existing private/public key pair or have Tessera generate a new key pair for you.
