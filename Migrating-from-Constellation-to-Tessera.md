@@ -37,26 +37,26 @@ db_dump -f exported.txt c1/cn§.db/payload.db
 
 Then run the following command to perform the migration:
 ```
-tessera-data-migration -storetype bdb -inputpath exported.txt
+tessera-data-migration -storetype bdb -inputpath exported.txt -dbuser <username> -dbpass <password>
 ```
 
 #### Migrating Directory/File (dir) storage
 For dir storage: 
 ```
-tessera-data-migration -storetype dir -inputpath /path/to/dir
+tessera-data-migration -storetype dir -inputpath /path/to/dir -dbuser <username> -dbpass <password>
 ```
 
 #### Database usernames and passwords
 If you want to set a username and password on the migrated database, you must specify this using the following options:
 
 ```
-tessera-data-migration -dbuser <username> -dbpass <password>
+-dbuser <username> -dbpass <password>
 ```
 
 If you do not wish to set a username and password on the migrated database, you must explicitly say so by specifying the arguments without parameters, i.e.
 
 ```
-tessera-data-migration -dbuser -dbpass
+-dbuser -dbpass
 ```
 
 Note also that even though SQLite does not have the concept of usernames and passwords, you must still specify at least the empty configuration.
