@@ -95,8 +95,7 @@ Existing keys can be included in `config.json` in several ways:
 ### Generating keys
 If keys do not already exist they can be generated using the `-keygen` option.  By default, a single public/private key pair (`.pub` and `.key`) will be generated in the current directory.  To specify a different location and different name use the `-filepath` option.  Multiple keys can be generated simultaneously by providing multiple, comma-separated, filepaths.  
 
-Generated private keys can be encrypted with a password.  This is prompted for on the console during key generation.  The password is not saved anywhere but must be added to the configuration else the key will not be able to be decrypted.  Passwords can be added to the json config either inline using `"passwords":[]`, or stored in an external file that is referenced by `"passwordFile": "Path"`.  Note that the number of arguments/file-lines provided must equal the total number of private keys.  For example, if there are 3 total keys and the second is not password secured, the 2nd argument/line must be blank or contain dummy data.
-
+#### Usage
 Key generation can be used in multiple ways:
 
 * A configfile can be provided in conjunction with the `-keygen` option.  Keys will be generated, added to the provided config and used to start Tessera.  This works with config that already contains keys or does not contain any `keyData`.  For example:
@@ -120,12 +119,15 @@ Key generation can be used in multiple ways:
   tessera -keygen -filename /path/to/key1,/path/to/key2
   ```
 
-Tessera uses Argon2 in the process of encrypting private keys. There are default options, but if you wish to override the default options, you may provide the overrides by specifying an override file as such:
+#### Securing private keys
+Generated private keys can be encrypted with a password.  This is prompted for on the console during key generation.  The password is not saved anywhere but must be added to the configuration else the key will not be able to be decrypted.  Passwords can be added to the json config either inline using `"passwords":[]`, or stored in an external file that is referenced by `"passwordFile": "Path"`.  Note that the number of arguments/file-lines provided must equal the total number of private keys.  For example, if there are 3 total keys and the second is not password secured, the 2nd argument/line must be blank or contain dummy data.
+
+Tessera uses Argon2 in the process of encrypting private keys. If you wish to alter the default Argon2 configuration, an override file can be provided:
 ```
 tessera -keygen -filename /path/to/key1 -keygenconfig /path/to/argonoptions.json
 ```
 
-The options file should have the following format, and all options should be present, with the below being the set of default options used:
+The default Argon2 options are shown below.  Any override file must have the same format and all options must be provided
 ```
 {
     "variant": "id",
