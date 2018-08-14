@@ -37,13 +37,19 @@ db_dump -f exported.txt c1/cn§.db/payload.db
 
 Then run the following command to perform the migration:
 ```
-tessera-data-migration -storetype bdb -inputpath exported.txt -dbuser <username> -dbpass <password>
+tessera-data-migration -storetype bdb -inputpath exported.txt -dbuser <username> -dbpass <password> -outputfile <PATH> -exporttype <TYPE>
 ```
 
 #### Migrating Directory/File (dir) storage
 For dir storage: 
 ```
-tessera-data-migration -storetype dir -inputpath /path/to/dir -dbuser <username> -dbpass <password>
+tessera-data-migration -storetype dir -inputpath /path/to/dir -dbuser <username> -dbpass <password> -outputfile <PATH> -exporttype <TYPE>
+```
+
+### Output types
+To use H2 as the output storage, specify:
+```
+-
 ```
 
 #### Database usernames and passwords
