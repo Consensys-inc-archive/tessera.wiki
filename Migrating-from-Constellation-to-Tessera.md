@@ -49,7 +49,7 @@ tessera-data-migration -storetype dir -inputpath /path/to/dir -dbuser <username>
 ### Output types
 To use H2 as the output storage, specify:
 ```
--
+-exporttype h2 -outputfile /path/to/h2database
 ```
 
 #### Database usernames and passwords
