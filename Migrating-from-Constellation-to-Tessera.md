@@ -71,13 +71,13 @@ Note also that even though SQLite does not have the concept of usernames and pas
 #### After migration
 The output file should then be placed in a location of your choosing that corresponds to the location specified in the configuration file (without any file extension), i.e.
 
-Note: the migrated database is migrated without user credentials, so if using the file directly then the username and password should not be specified in the configuration.
-
 ```
 "jdbc": {
     "url": "jdbc:h2:./c1/migratedfile;MODE=Oracle;TRACE_LEVEL_SYSTEM_OUT=0"
 }
 ```
+
+Note: the migrated database is migrated without user credentials, so if using the file directly then the username and password should not be specified in the configuration.
 
 The Constellation files are no longer used, and can be cleaned up or left alone.
 
@@ -102,38 +102,16 @@ To migrate a `.toml` file to `.json` with no overrides, run:
 tessera-config-migration --tomlfile="/path/to/constellation-config.toml"
 ```
 
+By default, the generated `.json` config will be printed to the console and saved to `./tessera-config.json`.  To save to another location/with a different filename use the `--outputfile <PATH>` CLI option.
+
 #### Note about `ipwhitelist`
 Unlike Constellation, Tessera does not use a separate `ipwhitelist`.  If `useWhiteList` is set to `true` in the `.json` config then the `peers` list will be used as the whitelist.  
 
 If `ipwhitelist` is provided in an existing `.toml` config file then this will only be used to set `useWhiteList: true`; any nodes included in this list will not be added by default to the Tessera config.  Make sure to add any nodes that were only included in `ipwhitelist` to `peers` after using the utility.
 
-#### Default values & validation
-Unless specifically overriden, either in the `.toml` or using the CLI, the following default values will be added to the generated `.json` file: 
+#### Validation
+Validation is applied to the generated config. Messages will be printed to the terminal if the validation identifies issues.  For example, if a `hostname` is not provided then the following message will be printed:
 ```
-{
-   "type" : "config",
-   "useWhiteList" : false,
-   "jdbc" : {
-      "url" : "jdbc:h2:mem:tessera"
-   },
-   "server" : {
-      "hostName" : "0.0.0.0",
-      "sslConfig" : {
-         "tls" : "STRICT",
-         "generateKeyStoreIfNotExisted" : true,
-         "serverTrustCertificates" : [ ],
-         "serverTrustMode" : "TOFU",
-         "clientTrustCertificates" : [ ],
-         "clientTrustMode" : "TOFU"
-      }
-   },
-   "peer" : [ ],
-   "alwaysSendTo" : [ ]
-}
+Warning: may not be null on property serverConfig.hostName
 ```
-Validation is applied to the config. Messages will be printed to the terminal if the validation identifies issues with the config.  For example, if a `unixSocketFile` path is not provided then the following message will be printed:
-<pre>
-ConstraintViolationImpl{interpolatedMessage=<b>'may not be null'</b>, propertyPath=<b>unixSocketFile</b>, rootBeanClass=class com.quorum.tessera.config.Config, messageTemplate='{javax.validation.constraints.NotNull.message}'}
-</pre>
-
 Any validation violations will have to be addressed before the config can be used with Tessera.
