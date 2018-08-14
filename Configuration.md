@@ -237,21 +237,21 @@ The Trust Mode for both client and server must also be specified. Multiple trust
   A config sample for `TOFU` trust mode is:
 
   ```
-        "sslConfig" : {
-            "tls" : "STRICT",
-            "generateKeyStoreIfNotExisted" : "true",
-            "serverKeyStore" : "server-keystore",
-            "serverKeyStorePassword" : "tessera",
-            "serverTrustMode" : "TOFU",
-            "clientKeyStore" : "client-keystore",
-            "clientKeyStorePassword" : "tessera",
-            "clientTrustMode" : "TOFU",
-            "knownClientsFile" : "knownClients",
-            "knownServersFile" : "knownServers"
-        }
+  "sslConfig" : {
+    "tls" : "STRICT",
+    "generateKeyStoreIfNotExisted" : "true",
+    "serverKeyStore" : "server-keystore",
+    "serverKeyStorePassword" : "tessera",
+    "serverTrustMode" : "TOFU",
+    "clientKeyStore" : "client-keystore",
+    "clientKeyStorePassword" : "tessera",
+    "clientTrustMode" : "TOFU",
+    "knownClientsFile" : "knownClients",
+    "knownServersFile" : "knownServers"
+  }
   ```
 
-  * `WHITELIST`:  
+* `WHITELIST`   
   Only nodes that have previously connected to this node and have been added to the `knownClients` file will be allowed to connect. Similarly, this node will only be allowed to make connections to nodes that have been added to the `knownServers` file. This trust mode will not add new entries to the `knownClients` or `knownServers` files.
 
   With this trust mode, the whitelist files (`knownClientsFile` and `knownServersFile`) must be provided. 
@@ -259,42 +259,42 @@ The Trust Mode for both client and server must also be specified. Multiple trust
   A config sample for `WHITELIST` trust mode is:
 
   ```
-        "sslConfig" : {
-            "tls" : "STRICT",
-            "generateKeyStoreIfNotExisted" : "true",
-            "serverKeyStore" : "server-keystore",
-            "serverKeyStorePassword" : "tessera",
-            "serverTrustMode" : "WHITELIST",
-            "clientKeyStore" : "client-keystore",
-            "clientKeyStorePassword" : "tessera",
-            "clientTrustMode" : "WHITELIST",
-            "knownClientsFile" : "knownClients",
-            "knownServersFile" : "knownServers"
-        }
+  "sslConfig" : {
+    "tls" : "STRICT",
+    "generateKeyStoreIfNotExisted" : "true",
+    "serverKeyStore" : "server-keystore",
+    "serverKeyStorePassword" : "tessera",
+    "serverTrustMode" : "WHITELIST",
+    "clientKeyStore" : "client-keystore",
+    "clientKeyStorePassword" : "tessera",
+    "clientTrustMode" : "WHITELIST",
+    "knownClientsFile" : "knownClients",
+    "knownServersFile" : "knownServers"
+  }
   ```
 
-* `CA`:  
+* `CA` 
   Only nodes with a valid certificate and chain of trust are allowed to connect. For this trust mode, trust stores must be provided and must contain a list of trust certificates.
 
   A config sample for `CA` trust mode is:
 
   ```
-       "sslConfig" : {
-           "tls" : "STRICT",
-           "generateKeyStoreIfNotExisted" : "true",
-           "serverKeyStore" : "server-keystore",
-           "serverKeyStorePassword" : "tessera",
-           "serverTrustStore" : "server-truststore",
-           "serverTrustStorePassword" : "tessera",
-           "serverTrustMode" : "CA",
-           "clientKeyStore" : "client-keystore",
-           "clientKeyStorePassword" : "tessera",
-           "clientTrustStore" : "client-truststore",
-           "clientTrustStorePassword" : "tessera",
-           "clientTrustMode" : "CA",
-           "knownClientsFile" : "knownClients",
-           "knownServersFile" : "knownServers"
-       }
+  "sslConfig" : {
+    "tls" : "STRICT",
+    "generateKeyStoreIfNotExisted" : "true",
+    "serverKeyStore" : "server-keystore",
+    "serverKeyStorePassword" : "tessera",
+    "serverTrustStore" : "server-truststore",
+    "serverTrustStorePassword" : "tessera",
+    "serverTrustMode" : "CA",
+    "clientKeyStore" : "client-keystore",
+    "clientKeyStorePassword" : "tessera",
+    "clientTrustStore" : "client-truststore",
+    "clientTrustStorePassword" : "tessera",
+    "clientTrustMode" : "CA",
+    "knownClientsFile" : "knownClients",
+    "knownServersFile" : "knownServers"
+  }
   ```
 
 ## Peers
