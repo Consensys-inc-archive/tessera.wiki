@@ -137,6 +137,9 @@ The options file should have the following format, and all options should be pre
 
 You can read what the varying options mean on the [Argon2 Github page](https://github.com/P-H-C/phc-winner-argon2).
 
+
+If starting the application along with generating new keys, the updated configuration is output. This new configuration will specify the generated keys inline. If you want to use the created key files, you should update the configuration to point to these files.
+
 ## Whitelist
 If set to true, the `peers` list will be used as the whitelisted urls for the Tessera node:
 ```
