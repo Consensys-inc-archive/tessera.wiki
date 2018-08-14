@@ -52,6 +52,11 @@ To use H2 as the output storage, specify:
 -exporttype h2 -outputfile /path/to/h2database
 ```
 
+To use SQLite as the output storage, specify:
+```
+-exporttype sqlite -outputfile /path/to/sqlitedb
+```
+
 #### Database usernames and passwords
 If you want to set a username and password on the migrated database, you must specify this using the following options:
 
