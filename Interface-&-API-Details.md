@@ -62,4 +62,4 @@ The following endpoints are advertised on this interface:
 
 - Delete hashed encrypted payload stored in Tessera nodes.
 
-For more interactions with the API see the [Swagger documentation](https://quorumengineering.github.io/tessera-swagger/index.html).
+For more interactions with the API see the [Swagger documentation](https://jpmorganchase.github.io/tessera-swagger/index.html).
