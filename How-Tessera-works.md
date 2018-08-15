@@ -1,5 +1,5 @@
 ### Private Transaction flow between Quorum and Tessera
-![](https://github.com/QuorumEngineering/tessera/raw/master/Tessera%20Privacy%20flow.jpeg)
+![](https://github.com/jpmorganchase/tessera/raw/master/Tessera%20Privacy%20flow.jpeg)
 
 * Each Tessera node hosts a number of public/private key pairs, with the public keys advertised 
 over a public API.
