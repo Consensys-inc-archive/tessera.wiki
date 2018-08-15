@@ -5,10 +5,7 @@ To deploy or release tessera you must provide credentials in the servers block i
 
 The snippet below assume that the developer has his/her .ssh keys setup for his/her GitHub account [Adding ssh key to github account](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/)
 ```
-    <server>         
-      <id>tessera-github-pages</id>
-      <username>git</username>
-    </server>
+
     
     <server>
         <id>tessera-snapshot-repo</id>
@@ -22,3 +19,11 @@ The snippet below assume that the developer has his/her .ssh keys setup for his/
 ```
 
 Other authentication options are available but not tested at this time. 
+
+To deploy maven site documentation you'll also require the following: 
+```
+    <server>         
+      <id>tessera-github-pages</id>
+      <username>git</username>
+    </server>
+```
