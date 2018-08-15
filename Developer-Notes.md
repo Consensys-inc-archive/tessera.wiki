@@ -39,7 +39,10 @@ To create a new release the process is:
 git checkout -b <release-branch-name>
 git checkout <release-branch-name>
 ```
-
+or use maven release plugin for this as well
+```
+mvn release:branch -DbranchName=<release-branch-name>
+```
 2. Maven release
 
 ```
@@ -53,4 +56,3 @@ Other note print plugin help
 ```
 mvn release:help
 ```
-
