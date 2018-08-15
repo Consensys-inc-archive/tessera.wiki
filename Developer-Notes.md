@@ -27,3 +27,26 @@ To deploy maven site documentation you'll also require the following:
       <username>git</username>
     </server>
 ```
+This is not included in the release deployment.
+
+## Create a release
+To create a new release the process is: 
+1. Create a release branch from master and switch to it
+2. Use maven release plugin to prepare and then deploy the release
+
+1. Create branch 
+```
+git checkout -b <release-branch-name>
+git checkout <release-branch-name>
+```
+
+2. Maven release
+
+```
+mvn release:prepare -B
+mvn release:perform -B
+```
+
+
+
+
