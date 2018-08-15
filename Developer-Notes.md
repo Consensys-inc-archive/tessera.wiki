@@ -49,5 +49,8 @@ mvn release:perform -B
 
 [Maven release plugin docs](https://maven.apache.org/maven-release/maven-release-plugin/index.html)
 
-
+Other note print plugin help
+```
+mvn release:help
+```
 
