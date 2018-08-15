@@ -8,7 +8,7 @@ A full migration workflow would be as follows:
 4. Start Tessera/Quorum nodes
 
 ## Data Migration Utility
-This utility migrates a Constellation datastore (BerkeleyDB or directory/file storage) to a Tessera compatible one (H2, SQLITE).  By default Tessera uses an H2 database, however alternatives can be configured.  See the [README](https://github.com/QuorumEngineering/tessera) for more details.
+This utility migrates a Constellation datastore (BerkeleyDB or directory/file storage) to a Tessera compatible one (H2, SQLITE).  By default Tessera uses an H2 database, however alternatives can be configured.  See the [README](https://github.com/jpmorganchase/tessera) for more details.
 
 To make running the utility commands simpler, you can first create an `alias`:
 
