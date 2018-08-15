@@ -20,3 +20,5 @@ The snippet below assume that the developer has his/her .ssh keys setup for his/
         <username>git</username>
     </server>
 ```
+
+Other authentication options are available but not tested at this time. 
