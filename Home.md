@@ -3,7 +3,7 @@ This is the wiki for Tessera, a stateless Java system that is used to enable the
 Quorum is an Ethereum-based distributed ledger protocol with transaction privacy. For Quorum-related information see the [Quorum project repository](https://github.com/jpmorganchase/quorum).
 
 ## Wiki Contents
-### [Configuration](https://github.com/QuorumEngineering/tessera/wiki/Configuration)
+### [Configuration](https://github.com/jpmorganchase/tessera/wiki/Configuration)
 * #### [Sample Configuration](https://github.com/jpmorganchase/tessera/wiki/Sample-Configuration)
 
 ### [How Tessera works](https://github.com/jpmorganchase/tessera/wiki/How-Tessera-works)
@@ -12,8 +12,8 @@ Quorum is an Ethereum-based distributed ledger protocol with transaction privacy
 
 ### [Migrating from Constellation to Tessera](https://github.com/jpmorganchase/tessera/wiki/Migrating-from-Constellation-to-Tessera)
 
-### [Monitoring](https://github.com/QuorumEngineering/tessera/wiki/Monitoring)
+### [Monitoring](https://github.com/jpmorganchase/tessera/wiki/Monitoring)
 
-### [What's next](https://github.com/QuorumEngineering/tessera/wiki/What's-next)
+### [What's next](https://github.com/jpmorganchase/tessera/wiki/What's-next)
 
-### [Developer Notes](https://github.com/QuorumEngineering/tessera/wiki/Developer-Notes)
+### [Developer Notes](https://github.com/jpmorganchase/tessera/wiki/Developer-Notes)
