@@ -4,13 +4,13 @@ Quorum is an Ethereum-based distributed ledger protocol with transaction privacy
 
 ## Wiki Contents
 ### [Configuration](https://github.com/QuorumEngineering/tessera/wiki/Configuration)
-* #### [Sample Configuration](https://github.com/QuorumEngineering/tessera/wiki/Sample-Configuration)
+* #### [Sample Configuration](https://github.com/jpmorganchase/tessera/wiki/Sample-Configuration)
 
-### [How Tessera works](https://github.com/QuorumEngineering/tessera/wiki/How-Tessera-works)
+### [How Tessera works](https://github.com/jpmorganchase/tessera/wiki/How-Tessera-works)
 
-### [Interface & API Details](https://github.com/QuorumEngineering/tessera/wiki/Interface-&-API-Details)
+### [Interface & API Details](https://github.com/jpmorganchase/tessera/wiki/Interface-&-API-Details)
 
-### [Migrating from Constellation to Tessera](https://github.com/QuorumEngineering/tessera/wiki/Migrating-from-Constellation-to-Tessera)
+### [Migrating from Constellation to Tessera](https://github.com/jpmorganchase/tessera/wiki/Migrating-from-Constellation-to-Tessera)
 
 ### [Monitoring](https://github.com/QuorumEngineering/tessera/wiki/Monitoring)
 
