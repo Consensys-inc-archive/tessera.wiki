@@ -49,7 +49,9 @@ mvn release:prepare -B
 ```
 mvn release:perform -B
 ```
-4. Merge the release branch back to master, via a pull request (do this on github).
+4. Create a release note on GitHub for the relevant tag and attach the jars from the [release branch](https://github.com/jpmorganchase/tessera/tree/releases/com/quorum/tessera).
+
+5. Finally, merge the release branch back to master, via a pull request (do this on github).
 
 [Maven release plugin docs](https://maven.apache.org/maven-release/maven-release-plugin/index.html)
 
