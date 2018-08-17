@@ -46,8 +46,8 @@ mvn release:branch -DbranchName=<release-branch-name>
 2. Maven release
 
 ```
-mvn release:prepare -B
-mvn release:perform -B
+mvn release:prepare -B               # This tags master with the release tag “tessera-<version>”
+mvn release:perform -B               # This creates the snapshot and release branches, which contain the built jars
 ```
 
 [Maven release plugin docs](https://maven.apache.org/maven-release/maven-release-plugin/index.html)
