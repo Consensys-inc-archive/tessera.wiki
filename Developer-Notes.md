@@ -49,6 +49,7 @@ mvn release:prepare -B
 ```
 mvn release:perform -B
 ```
+4. Merge the release branch back to master, via a pull request (do this on github).
 
 [Maven release plugin docs](https://maven.apache.org/maven-release/maven-release-plugin/index.html)
 
