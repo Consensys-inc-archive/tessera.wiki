@@ -30,29 +30,29 @@ To deploy maven site documentation you'll also require the following:
 This is not included in the release deployment.
 
 ## Create a release
-To create a new release the process is: 
-1. Create a release branch from master and switch to it
-2. Use maven release plugin to prepare and then deploy the release
-
-1. Create branch 
+We use the maven release plugin to prepare and then deploy the release.
+The process is as follows:
+1. Create a release branch from master and switch to it:
 ```
 git checkout -b <release-branch-name>
 git checkout <release-branch-name>
 ```
-or use maven release plugin for this as well
+or use the maven release plugin for this as well:
 ```
 mvn release:branch -DbranchName=<release-branch-name>
 ```
-2. Maven release
-
+2. Prepare for the release, and tag the code with the release tag “tessera-&lt;version&gt;”:
 ```
-mvn release:prepare -B               # This tags master with the release tag “tessera-<version>”
-mvn release:perform -B               # This creates the snapshot and release branches, which contain the built jars
+mvn release:prepare -B
+```
+3. Build Tessera and create the snapshot and release branches, which contain the built jars:
+```
+mvn release:perform -B
 ```
 
 [Maven release plugin docs](https://maven.apache.org/maven-release/maven-release-plugin/index.html)
 
-Other note print plugin help
+To view plugin help:
 ```
 mvn release:help
 ```
