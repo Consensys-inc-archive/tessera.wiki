@@ -346,12 +346,11 @@ Configuration details to allow Tessera to record monitoring data to a running In
 ```
 
 # CLI Overrides
-CLI options can be used to add to, or override, configuration defined in a `configfile`. 
-Any aspect of the config can be added/overriden on start up by using the CLI.  Use `tessera help` to see a complete list of CLI options, including the overrides.  
+CLI options can be used to add to, or override, configuration defined in a `configfile`.  
 
-Standard Tessera CLI options are prefixed with a single hyphen (e.g. `-configfile <PATH>`), whilst the config override options are prefixed with a double hyphen (e.g. `--alwaysSendTo <STRING[]...>`).
+Standard Tessera CLI options are prefixed with a single hyphen (e.g. `-configfile <PATH>`), whilst the config override options are prefixed with a double hyphen (e.g. `--alwaysSendTo <STRING[]...>`).  Use `tessera help` to see a complete list of CLI options.  
 
-If a config value is included in both the `configfile` and the CLI, then the CLI value will take precendence. the The exceptions to this rule are the `--peer.url <STRING>` and `--alwaysSendTo <STRING[]...>` options.  Instead of overriding, these CLI options append to any peer or alwaysSendTo urls in the provided `configfile`.  For example, if the following was provided in a `configfile`:
+If a config value is included in both the `configfile` and the CLI, then the CLI value will take precendence. The exceptions to this rule are the `--peer.url <STRING>` and `--alwaysSendTo <STRING[]...>` options.  Instead of overriding, these CLI options append to any peer or alwaysSendTo urls in the provided `configfile`.  For example, if the following was provided in a `configfile`:
 ```
 {
   ...
