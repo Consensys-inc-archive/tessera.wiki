@@ -1,3 +1,18 @@
+### Contents
+* [Configuration File](#configuration-file)
+  * [Cryptographic Keys](#cryptographic-keys)
+    * [Using existing keys](#using-existing-keys)
+    * [Generating keys](#generating-keys)
+  * [Whitelist](#whitelist)
+  * [Database](#database)
+  * [Server](#server)
+  * [SSL](#ssl)
+  * [Peers](#peers)
+  * [Unix socket file](#unix-socket-file)
+  * [InfluxDB Config](#influxdb-config)
+
+* [CLI Overrides](#cli-overrides)
+
 # Configuration File
 
 A `.json` configuration file detailing database, server and network peer information must be provided using the `-configfile` command line property.  
@@ -329,3 +344,54 @@ Configuration details to allow Tessera to record monitoring data to a running In
   "dbName": "[Name of InfluxDB]"
 }
 ```
+
+# CLI Overrides
+Any aspect of the config can be added/overriden on start up by using the CLI.  Use `tessera help` to see a complete list of CLI options, including the overrides.  
+
+Standard CLI options are prefixed with a single hyphen (e.g. `-configfile <PATH>`) whilst the config override options are prefixed with a double hyphen (e.g. `--alwaysSendTo <STRING[]...>`).
+
+Override options will be used to provide additional configuration to Tessera on start-up.  They are used in conjunction with the provided `configfile` to either add configuration (if not originally provided in the `configfile`) or to override configuration (if originally provided in the `configfile`).
+
+The exceptions to this are the `--peer.url <STRING>` and `--alwaysSendTo <STRING[]...>` options.  The arguments provided to these CLI options will be appended to any peer or alwaysSendTo urls in the provided `configfile`.  For example, if the following was provided in a `configfile`:
+```
+{
+  ...
+  "peer": [
+    {
+      "url": "http://localhost:9001"
+    }
+  ],
+  alwaysSendTo:[
+    "giizjhZQM6peq52O7icVFxdTmTYinQSUsvyhXzgZqkE="
+  ],
+  ...
+}
+```
+and Tessera was run with the following overrides:
+```
+tessera -configfile path/to/file --peer.url http://localhost:9002 --peer.url http://localhost:9003 --alwaysSendTo /+UuD63zItL1EbjxkKUljMgG8Z1w0AJ8pNOR4iq2yQc= UfNSeSGySeKg11DVNEnqrUtxYRVor4+CvluI8tVv62Y=
+```
+then Tessera will be started with the following equivalent configuration:
+```
+{
+  ...
+  "peer": [
+    {
+      "url": "http://localhost:9001"
+    },
+    {
+      "url": "http://localhost:9002"
+    },
+    {
+      "url": "http://localhost:9003"
+    }
+  ],
+  alwaysSendTo:[
+    "giizjhZQM6peq52O7icVFxdTmTYinQSUsvyhXzgZqkE=",
+    "/+UuD63zItL1EbjxkKUljMgG8Z1w0AJ8pNOR4iq2yQc="
+    "UfNSeSGySeKg11DVNEnqrUtxYRVor4+CvluI8tVv62Y="
+  ],
+  ...
+}
+```
+> Note that multiple alwaysSendTo overrides can be defined with a space separated list whereas multiple peer.url overrides are defined with multiple instances of the option.  Make sure to check `tessera help` to ensure you are using each option correctly.
