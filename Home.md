@@ -4,7 +4,7 @@ Quorum is an Ethereum-based distributed ledger protocol with transaction privacy
 
 ## Notation used in this Wiki
 ### JAR Paths
-The execution of JARs is referenced in a summarised form in this wiki.  For example:
+JAR execution commands are referenced in a short-hand form in this wiki.  For example:
 ```
 tessera <OPTIONS>
 ```
@@ -25,17 +25,17 @@ File paths are often referenced in this wiki as:
 where a specific path is not provided to account for your particular preferences and directory structure.
 
 ## Wiki Contents
-### [Configuration](https://github.com/jpmorganchase/tessera/wiki/Configuration)
-* #### [Sample Configuration](https://github.com/jpmorganchase/tessera/wiki/Sample-Configuration)
+### [Configuration](../Configuration)
+* #### [Sample Configuration](../Sample-Configuration)
 
-### [How Tessera works](https://github.com/jpmorganchase/tessera/wiki/How-Tessera-works)
+### [How Tessera works](../How-Tessera-works)
 
-### [Interface & API Details](https://github.com/jpmorganchase/tessera/wiki/Interface-&-API-Details)
+### [Interface & API Details](../Interface-&-API-Details)
 
-### [Migrating from Constellation to Tessera](https://github.com/jpmorganchase/tessera/wiki/Migrating-from-Constellation-to-Tessera)
+### [Migrating from Constellation to Tessera](../Migrating-from-Constellation-to-Tessera)
 
-### [Monitoring](https://github.com/jpmorganchase/tessera/wiki/Monitoring)
+### [Monitoring](../Monitoring)
 
-### [What's next](https://github.com/jpmorganchase/tessera/wiki/What's-next)
+### [What's next](../What's-next)
 
-### [Developer Notes](https://github.com/jpmorganchase/tessera/wiki/Developer-Notes)
+### [Developer Notes](../Developer-Notes)
