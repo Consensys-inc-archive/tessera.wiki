@@ -25,7 +25,7 @@ File paths are often referenced in this wiki as:
 where a specific path is not provided to account for your particular preferences and directory structure.
 
 ## Wiki Contents
-### [Configuration](../Configuration)
+### [Configuration](Configuration)
 * #### [Sample Configuration](../Sample-Configuration)
 
 ### [How Tessera works](../How-Tessera-works)
