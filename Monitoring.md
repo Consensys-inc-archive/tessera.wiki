@@ -1,9 +1,29 @@
 ## Using Splunk
-Tessera logs can be interpreted by Splunk to allow for monitoring and analysis.  The general steps to set up Splunk monitoring for a network of multiple Tessera nodes are:
-1. Set up a central Splunk instance (a Receiver) on a separate host if one does not already exist.
-1. Configure the Tessera hosts to forward their logging info to Splunk by:
-    1. Providing Logback configuration to Tessera on start-up to specify the format of the logging output (e.g. save to a file).  
-      This is achieved by providing an XML/Groovy config file defining the logging-level and Logback Appenders to use.  Further information can be found in the [Logback documentation](https://logback.qos.ch/manual/configuration.html#syntax).
+Tessera logs can be interpreted by Splunk to allow for monitoring and analysis.  The general steps to set up Splunk monitoring for a network of Tessera nodes are:
+1. If one does not already exist, set up a central Splunk instance (a Receiver) on a separate host.
+1. Configure the Tessera hosts to forward their logging info to the Receiver by:
+    1. Providing Logback configuration to Tessera as a CLI arg on start-up to specify the format of the logging output (e.g. save to a file).  
+      This is achieved by providing an XML/Groovy config file defining the logging-level and Logback Appenders to use, for example:
+       ```xml
+        <?xml version="1.0" encoding="UTF-8"?>
+        <configuration>            
+          <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+            <file>/path/to/file.log</file>
+            <encoder>
+              <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            </encoder>
+          </appender>    
+        
+            <logger name="org.glassfish.jersey.internal.inject.Providers" level="ERROR" />
+            <logger name="org.hibernate.validator.internal.util.Version" level="ERROR" />
+            <logger name="org.hibernate.validator.internal.engine.ConfigurationImpl" level="ERROR" />
+        
+          <root level="INFO">
+            <appender-ref ref="FILE"/>
+          </root>
+        </configuration>
+        ```
+        Further information can be found in the [Logback documentation](https://logback.qos.ch/manual/configuration.html#syntax).
     1. Set up Splunk Universal Forwarders on each Tessera host.  These are lightweight Splunk clients that will be used to collect and pass logging data to the central Splunk instance for analysis.
     1. Set up the central Splunk instance to listen and receive logging data from the Universal Forwarders
 
