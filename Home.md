@@ -26,16 +26,16 @@ where a specific path is not provided to account for your particular preferences
 
 ## Wiki Contents
 ### [Configuration](Configuration)
-* #### [Sample Configuration](../Sample-Configuration)
+* #### [Sample Configuration](Sample-Configuration)
 
-### [How Tessera works](../How-Tessera-works)
+### [How Tessera works](How-Tessera-works)
 
-### [Interface & API Details](../Interface-&-API-Details)
+### [Interface & API Details](Interface-&-API-Details)
 
-### [Migrating from Constellation to Tessera](../Migrating-from-Constellation-to-Tessera)
+### [Migrating from Constellation to Tessera](Migrating-from-Constellation-to-Tessera)
 
-### [Monitoring](../Monitoring)
+### [Monitoring](Monitoring)
 
-### [What's next](../What's-next)
+### [What's next](What's-next)
 
-### [Developer Notes](../Developer-Notes)
+### [Developer Notes](Developer-Notes)
