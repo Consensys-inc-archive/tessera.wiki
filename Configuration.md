@@ -35,9 +35,7 @@ Tessera uses cryptographic keys to provide transaction privacy.  You can use an 
 }
 ```
 
-
-### Using existing keys
-Existing keys can be included in `config.json` in several ways:
+Keys can be included in `config.json` in several ways:
 * __Filesystem__:  
  The keys are provided through files, e.g.:
  ```
