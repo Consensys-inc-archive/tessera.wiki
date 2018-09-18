@@ -2,7 +2,6 @@
 * [Configuration File](#configuration-file)
   * [Cryptographic Keys](#cryptographic-keys)
     * [Using existing keys](#using-existing-keys)
-    * [Generating keys](#generating-keys)
   * [Whitelist](#whitelist)
   * [Database](#database)
   * [Server](#server)
