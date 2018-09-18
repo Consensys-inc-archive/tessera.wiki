@@ -47,3 +47,32 @@ You can read what the varying options mean on the [Argon2 Github page](https://g
 
 
 If starting the application along with generating new keys, the updated configuration is output. This new configuration will specify the generated keys inline. If you want to use the created key files, you should update the configuration to point to these files.
+
+### Updating password protected private keys
+It may become necessary to update the password that is used to lock a private key.
+
+#### Points to note
+* A private key can only have it's password changed if the key is located on the filesystem (i.e. inline keys cannot be changed).
+* You can update a password protected key, lock a previously unlocked key, or unlock a previously locked key.
+* You cannot start the application directly after updating private key passwords. The application will exit after the updating operation is completed.
+
+#### CLI options
+The basic option that must be specified is the location of the private key.
+```
+tessera --keys.keyData.privateKeyPath <path to keyfile>
+```
+
+If the key has been locked previously, then a password must be supplied to unlock it. This can be provided directly on the command line, or you can specify a file for extra security, e.g.
+```
+tessera --keys.keyData.privateKeyPath <path to keyfile> --keys.passwords <password>
+```
+or
+```
+tessera --keys.keyData.privateKeyPath <path to keyfile> --keys.passwordFile <path to password file>
+```
+
+If you wish to use different Argon2 options from the defaults, then they can be specified individually (although all are specified here), e.g.
+```
+tessera --keys.keyData.privateKeyPath <path to keyfile> --keys.keyData.config.data.aopts.algorithm <algorithm> --keys.keyData.config.data.aopts.iterations <iterations> --keys.keyData.config.data.aopts.memory <memory> --keys.keyData.config.data.aopts.parallelism <parallelism>
+```
+You can read what the varying options mean on the [Argon2 Github page](https://github.com/P-H-C/phc-winner-argon2).
