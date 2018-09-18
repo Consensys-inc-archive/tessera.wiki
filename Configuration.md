@@ -125,8 +125,9 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
 ## Server
 ```
 "server": {
-  "hostName": "[Hostname to bind to. Includes url scheme and port e.g. http://myhost.com:9999]",
+  "hostName": "[Hostname to advertise to. Includes url scheme e.g. http://myhost.com]",
   "port": "[Port that will be used to expose Tessera services (Same as port defined in hostName)]",
+  "bindingAddress": "[Interface to bind to. Includes URL scheme and port. e.g. http://myhost.com:9999]"
   "sslConfig": []
 }
 ```
