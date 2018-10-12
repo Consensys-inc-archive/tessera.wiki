@@ -1,19 +1,24 @@
-# Configuration Overview
+# Configuration file
 
-A `.json` configuration file detailing database, server and network peer information must be provided using the `-configfile` command line property.  
+A `.json` file including required configuration details must be provided using the `-configfile` command-line property when starting Tessera.
+
+Many configuration options can be overriden using the command-line.  See the [Using CLI to override config](Using-CLI-to-override-config) page for more information.
 
 A sample configuration file can be found [here](Sample-configuration).
 
-## Cryptographic Keys
+# Configuration options
+The configuration options are explained in more detail in this section.  Configuration options that require more than a brief explanation are covered in separate pages that can be accessed from the sidebar.
+
+### Cryptographic Keys
 See Keys page.
 
-## Whitelist
+### Whitelist
 If set to true, the `peers` list will be used as the whitelisted urls for the Tessera node:
 ```
 "useWhiteList": true,
 ```
 
-## Database
+### Database
 ```
 "jdbc": {
   "url": "[JDBC URL]",
@@ -22,7 +27,7 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
 }
 ```
 
-## Server
+### Server
 ```
 "server": {
   "hostName": "[Hostname to advertise to. Includes url scheme e.g. http://myhost.com]",
@@ -32,10 +37,10 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
 }
 ```
 
-## TLS/SSL
-See TLS/SSL page.
+### TLS/SSL
+See TLS page.
 
-## Peers
+### Peers
 A list of URLs used by Tessera to communicate with other nodes.  Peer info is shared between nodes during runtime, but at least 1 URL must be provided so that the node can begin communications with the network.
 ```
 "peer": [
@@ -51,13 +56,13 @@ A list of URLs used by Tessera to communicate with other nodes.  Peer info is sh
 ]
 ```
 
-## Unix socket file
+### Unix socket file
 Path to the Unix domain socket file used to communicate between Quorum and Tessera.
 ```
 "unixSocketFile" : "/path/to/somename.ipc"
 ```
 
-## InfluxDB Config
+### InfluxDB Config
 Configuration details to allow Tessera to record monitoring data to a running InfluxDB instance.
 ```
 "influxConfig": {
@@ -67,6 +72,3 @@ Configuration details to allow Tessera to record monitoring data to a running In
   "dbName": "[Name of InfluxDB]"
 }
 ```
-
-# CLI Overrides
-See Using-CLI-to-override-config page.

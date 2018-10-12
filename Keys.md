@@ -1,84 +1,122 @@
-Tessera uses cryptographic keys to provide transaction privacy.  You can use an existing private/public key pair or have Tessera generate a new key pair for you.
+Tessera uses cryptographic keys to provide transaction privacy.  
+
+You can use existing private/public key pairs as well as use Tessera to generate new key pairs for you.  See [Generating & securing keys](Generating-&-securing-keys) for more info.
 ```
 "keys": {
-  "passwords": [],
-  "passwordFile": "Path",
-  "keyData": [
-    {
-      "privateKey": "[The direct value of the private key itself]",
-      "privateKeyPath": "[Path to a file containing the information required to generate a private key. If privateKey is defined this is ignored]",
-      "publicKey": "[The direct value of the public key itself]",
-      "publicKeyPath": "[Path to a file containing the public key value. If publicKey is defined this is ignored]"
-    }
-  ]
+    "passwords": [],
+    "passwordFile": "Path",
+    "azureKeyVaultConfig": {
+        "url": "Url"
+    }, 
+    "keyData": [
+        {
+            //The data for a private/public key pair
+        }
+    ]
 }
 ```
 
-Keys can be included in `config.json` in several ways:
-* __Filesystem__:  
- The keys are provided through files, e.g.:
- ```
-     "keys": {
-         "passwordFile": "/path/to/passwords",
-         "keyData": [
-             {
-                 "privateKeyPath": "/path/to/privatekey",
-                 "publicKeyPath": "/path/to/publicKey"
-             }
-         ]
-     }
- ```
+## KeyData
+Key pairs can be provided in several ways:
 
-* __Directly__: 
+#### 1. Direct key pairs
+The key pair data is provided in plain text in the configfile:
 ```
-    "keys": {
-        "keyData": [
-            {
-                "privateKey": "yAWAJjwPqUtNVlqGjSrBmr1/iIkghuOh1803Yzx9jLM=",
-                "publicKey": "/+UuD63zItL1EbjxkKUljMgG8Z1w0AJ8pNOR4iq2yQc="
-            }
-        ]
-    }
-```                                                                    
-* __Indirectly__:
- The private key is provided indirectly through additional config, e.g.
+"keys": {
+    "keyData": [
+        {
+        "privateKey": "yAWAJjwPqUtNVlqGjSrBmr1/iIkghuOh1803Yzx9jLM=",
+        "publicKey": "/+UuD63zItL1EbjxkKUljMgG8Z1w0AJ8pNOR4iq2yQc="
+        }
+    ]
+}
+```  
+
+#### 2. Inline key pairs
+The public key is provided in plain text.  The private key is provided through additional config:
 ```
-    "keys": {
-        "keyData": [
-            {
-                "config": {
-                    "data": {
-                        "bytes": "yAWAJjwPqUtNVlqGjSrBmr1/iIkghuOh1803Yzx9jLM="
-                    },
-                    "type": "unlocked"
+"keys": {
+    "keyData": [
+        {
+            "config": {
+                "data": {
+                    "bytes": "yAWAJjwPqUtNVlqGjSrBmr1/iIkghuOh1803Yzx9jLM="
                 },
-                "publicKey": "/+UuD63zItL1EbjxkKUljMgG8Z1w0AJ8pNOR4iq2yQc="
-            }
-        ]
-    }     
+                "type": "unlocked"
+            },
+            "publicKey": "/+UuD63zItL1EbjxkKUljMgG8Z1w0AJ8pNOR4iq2yQc="
+        }
+    ]
+}     
 ```
 
+This allows for the use of Argon2 password-secured private keys by including the corresponding Argon2 settings in the additional config:
+
 ```
-    "keys": {
-        "passwords": ["password"],
-        "keyData": [
-            {
-                "config": {
-                    "data": {
-                        "aopts": {
-                            "variant": "id",
-                            "memory": 1048576,
-                            "iterations": 10,
-                            "parallelism": 4,
-                        },
-                        "snonce": "x3HUNXH6LQldKtEv3q0h0hR4S12Ur9pC",
-                        "asalt": "7Sem2tc6fjEfW3yYUDN/kSslKEW0e1zqKnBCWbZu2Zw=",
-                        "sbox": "d0CmRus0rP0bdc7P7d/wnOyEW14pwFJmcLbdu2W3HmDNRWVJtoNpHrauA/Sr5Vxc"
+"keys": {
+    "passwords": ["password"],
+    "keyData": [
+        {
+            "config": {
+                "data": {
+                    "aopts": {
+                        "variant": "id",
+                        "memory": 1048576,
+                        "iterations": 10,
+                        "parallelism": 4,
                     },
-                    "type": "argon2sbox"
+                    "snonce": "x3HUNXH6LQldKtEv3q0h0hR4S12Ur9pC",
+                    "asalt": "7Sem2tc6fjEfW3yYUDN/kSslKEW0e1zqKnBCWbZu2Zw=",
+                    "sbox": "d0CmRus0rP0bdc7P7d/wnOyEW14pwFJmcLbdu2W3HmDNRWVJtoNpHrauA/Sr5Vxc"
                 },
-                "publicKey": "/+UuD63zItL1EbjxkKUljMgG8Z1w0AJ8pNOR4iq2yQc="
-            }
-        ]
+                "type": "argon2sbox"
+            },
+            "publicKey": "/+UuD63zItL1EbjxkKUljMgG8Z1w0AJ8pNOR4iq2yQc="
+        }
+    ]
+}
+```
+
+#### 3. Azure Key Vault key pairs
+The keys in the pair are stored as secrets in an Azure Key Vault.  This requires providing the vault url and the secret IDs for both keys:
+```
+"keys": {
+    "azureKeyVaultConfig": {
+        "url": "https://tessera-vault.vault.azure.net"
+    },
+    "keyData": [
+        {
+            "azureVaultPrivateKeyId": "2Key",
+            "azureVaultPublicKeyId": "2Pub"
+        }
+    ]
+}
+```
+
+#### 4. Filesystem key pairs   
+The keys in the pair are stored in files:
+```
+"keys": {
+    "passwordFile": "/path/to/passwords",
+    "keyData": [
+        {
+            "privateKeyPath": "/path/to/privateKey.key",
+            "publicKeyPath": "/path/to/publicKey.pub"
+        }
+    ]
+}
+```
+The contents of the public key file must contain the public key only, e.g.: 
+```
+/+UuD63zItL1EbjxkKUljMgG8Z1w0AJ8pNOR4iq2yQc=
+```
+
+The contents of the private key file must contain the private key in the config format, e.g.:
+```
+{
+    "type" : "unlocked",
+    "data" : {
+        "bytes" : "DK0HDgMWJKtZVaP31mPhk6TJNACfVzz7VZv2PsQZeKM="
     }
+}
 ```

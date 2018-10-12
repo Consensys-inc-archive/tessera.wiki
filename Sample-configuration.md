@@ -1,4 +1,3 @@
-## Sample file
 Below is a sample configuration json documenting the datatypes for each attribute.  Examples of config files can also be found in the codebase. 
 ```
 {

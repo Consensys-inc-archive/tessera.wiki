@@ -1,9 +1,9 @@
 [Home](Home)
 
 ### Configuration
-_How to configure a Tessera instance - each page looks at a different aspect of the configuration_
+_Configuring a Tessera instance_
 
-[Overview](Configuration-overview)
+[Configuration Overview](Configuration-overview)
 
 [Sample configuration](Sample-configuration)
 
@@ -14,13 +14,13 @@ _How to configure a Tessera instance - each page looks at a different aspect of 
 [TLS/SSL](TLS)
 
 ### Usage
-_How Tessera works and a look at its features_
+_Tessera's features and how it works_
 
 [How Tessera works](How-Tessera-works)
 
 [Interface & API](Interface-&-API)
 
-[Key generation & management](Key-generation-&-management)
+[Generating & securing keys](Generating-&-securing-keys)
 
 [Monitoring](Monitoring)
 
