@@ -10,7 +10,10 @@ A sample configuration file can be found [here](Sample-configuration).
 The configuration options are explained in more detail in this section.  Configuration options that require more than a brief explanation are covered in separate pages that can be accessed from the sidebar.
 
 ### Cryptographic Keys
-See Keys page.
+See [Keys page](Keys).
+
+### TLS/SSL
+See [TLS](TLS) page.
 
 ### Whitelist
 If set to true, the `peers` list will be used as the whitelisted urls for the Tessera node:
@@ -36,9 +39,6 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
   "sslConfig": []
 }
 ```
-
-### TLS/SSL
-See TLS page.
 
 ### Peers
 A list of URLs used by Tessera to communicate with other nodes.  Peer info is shared between nodes during runtime, but at least 1 URL must be provided so that the node can begin communications with the network.

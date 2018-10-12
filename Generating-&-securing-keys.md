@@ -1,31 +1,39 @@
-### Generating keys
-If keys do not already exist they can be generated using the `-keygen` option.  By default, a single public/private key pair (`.pub` and `.key`) will be generated in the current directory.  To specify a different location and different name use the `-filepath` option.  Multiple keys can be generated simultaneously by providing multiple, comma-separated, filepaths.  
-
-#### Usage
+## Generating keys
+ 
 Key generation can be used in multiple ways:
 
-* A configfile can be provided in conjunction with the `-keygen` option.  Keys will be generated, added to the provided config and used to start Tessera.  This works with config that already contains keys or does not contain any `keyData`.  For example:
+1. Generate a key pair and save in new files `.pub` and `.key`:  
+    ```
+    tessera -keygen
+    ```
 
-  ```
-  tessera -configfile config.json -keygen
-  ```
-  ```
-  tessera -configfile config.json -keygen -filename /path/to/key1,/path/to/key2
-  ```
-  In the first example, `.pub` and `.key` will be created.  In the second example, the following keys will be created: `/path/to/key1.pub`, `/path/to/key1.key`, `/path/to/key2.pub` and `/path/to/key2.key`.
+    The `-filename` option can be used to specify alternate filepaths.  Multiple key pairs can be generated at the same time by providing a comma-separated list of values:
+    ```
+    tessera -keygen -filename /path/to/key1,/path/to/key2
+    ```
 
-  In both examples,  the generated key data will be combined with `config.json` and used to start Tessera.  The updated json will be printed to the console.  Note that this does not make any changes to the `config.json` file itself.
+1. Generate a key pair and save to an Azure Key Vault as secrets with IDs `Pub` and `Key`:
+    ```
+    tessera -keygen -keygenvaulturl <url>
+    ```
+    
+    The `-filename` option can be used to specify alternate IDs.  Multiple key pairs can be generated at the same time by providing a comma-separated list of values:
+    ```
+    tessera -keygen -keygenvaulturl <url> -filename id1,id2
+    ```
 
-* With no configfile.  This will generate keys for use later and save with the default name and location or with a user-specified name and location by adding the `-filename` option.
+1. Generate a key pair, save to files and then start Tessera using a provided config
+    ```
+    tessera -keygen -configfile /path/to/config.json
+    ```
+    ```
+    tessera -keygen -filename key1 -configfile /path/to/config.json 
+    ```
+    Tessera loads `config.json` as usual includes the newly generated key data before starting.  
+    
+    An updated `.json` configfile is printed to the terminal (or to a file if using the `-output` CLI option).  No changes are made to the `config.json` file itself.
 
-  ```
-  tessera -keygen
-  ```
-  ```
-  tessera -keygen -filename /path/to/key1,/path/to/key2
-  ```
-
-#### Securing private keys
+### Securing private keys
 Generated private keys can be encrypted with a password.  This is prompted for on the console during key generation.  The password is not saved anywhere but must be added to the configuration else the key will not be able to be decrypted.  Passwords can be added to the json config either inline using `"passwords":[]`, or stored in an external file that is referenced by `"passwordFile": "Path"`.  Note that the number of arguments/file-lines provided must equal the total number of private keys.  For example, if there are 3 total keys and the second is not password secured, the 2nd argument/line must be blank or contain dummy data.
 
 Tessera uses Argon2 in the process of encrypting private keys. If you wish to alter the default Argon2 configuration, an override file can be provided:
@@ -48,15 +56,15 @@ You can read what the varying options mean on the [Argon2 Github page](https://g
 
 If starting the application along with generating new keys, the updated configuration is output. This new configuration will specify the generated keys inline. If you want to use the created key files, you should update the configuration to point to these files.
 
-### Updating password protected private keys
+## Updating password protected private keys
 It may become necessary to update the password that is used to lock a private key.
 
-#### Points to note
+### Points to note
 * A private key can only have it's password changed if the key is located on the filesystem (i.e. inline keys cannot be changed).
 * You can update a password protected key, lock a previously unlocked key, or unlock a previously locked key.
 * You cannot start the application directly after updating private key passwords. The application will exit after the updating operation is completed.
 
-#### CLI options
+### CLI options
 The basic option that must be specified is the location of the private key.
 ```
 tessera --keys.keyData.privateKeyPath <path to keyfile>
