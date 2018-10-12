@@ -1,5 +1,5 @@
 ### Configuration
-_How to configure a Tessera instance.  Each page looks at a different aspect of the configuration._
+_How to configure a Tessera instance - each page looks at a different aspect of the configuration_
 
 [Overview](link)
 
@@ -9,9 +9,20 @@ _How to configure a Tessera instance.  Each page looks at a different aspect of 
 
 [TLS/SSL](link)
 
-### Section 1
-_This is section 1. It covers a few advanced topics in more depth._
+[Overriding config file with CLI](link)
 
-[Page 4](link)
+### Usage
+_How Tessera works and a look at its features_
 
-[Page 5](link)
+[How Tessera works](link)
+
+[Interface / API](link)
+
+[Key generation](link)
+
+[Migrating from Constellation](link)
+
+### Other
+[What's next](link)
+
+[Developer notes](link)
