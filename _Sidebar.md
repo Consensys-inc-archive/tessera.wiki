@@ -7,11 +7,11 @@ _How to configure a Tessera instance - each page looks at a different aspect of 
 
 [Sample configuration](Sample-configuration)
 
-[Overriding configfile with CLI](Overriding-config-file-with-CLI)
+[Using CLI to override config](Using-CLI-to-override-config)
 
 [Keys](Keys)
 
-[TLS/SSL](TLS/SSL)
+[TLS/SSL](TLS)
 
 ### Usage
 _How Tessera works and a look at its features_
