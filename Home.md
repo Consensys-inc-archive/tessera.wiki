@@ -23,19 +23,3 @@ File paths are often referenced in this wiki as:
 /path/to/file
 ```
 where a specific path is not provided to account for your particular preferences and directory structure.
-
-## Wiki Contents
-### [Configuration](Configuration)
-* #### [Sample Configuration](Sample-Configuration)
-
-### [How Tessera works](How-Tessera-works)
-
-### [Interface & API Details](Interface-&-API-Details)
-
-### [Migrating from Constellation to Tessera](Migrating-from-Constellation-to-Tessera)
-
-### [Monitoring](Monitoring)
-
-### [What's next](What's-next)
-
-### [Developer Notes](Developer-Notes)
