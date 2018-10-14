@@ -27,6 +27,8 @@ _Tessera's features and how it works_
 [Migrating from Constellation](Migrating-from-Constellation)
 
 ### Other
+[Setting up a key vault](Setting-up-a-key-vault)
+
 [What's next](What's-next)
 
 [Developer notes](Developer-notes)

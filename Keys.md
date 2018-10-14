@@ -93,6 +93,8 @@ The keys in the pair are stored as secrets in an Azure Key Vault.  This requires
 }
 ```
 
+> Environment variables must be set if using an Azure Key Vault, for more information see [Setting up a key vault](Setting-up-a-key-vault)
+
 #### 4. Filesystem key pairs   
 The keys in the pair are stored in files:
 ```

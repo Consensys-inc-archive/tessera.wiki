@@ -21,6 +21,8 @@ Key generation can be used in multiple ways:
     ```
     tessera -keygen -keygenvaulturl <url> -filename id1,id2
     ```
+    
+    > Environment variables must be set if using an Azure Key Vault, for more information see [Setting up a key vault](Setting-up-a-key-vault)
 
 1. Generate a key pair, save to files and then start Tessera using a provided config
     ```
