@@ -1,8 +1,6 @@
 [Home](Home)
 
 ### Configuration
-_Configuring a Tessera instance_
-
 [Configuration Overview](Configuration-overview)
 
 [Sample configuration](Sample-configuration)
@@ -14,8 +12,6 @@ _Configuring a Tessera instance_
 [TLS/SSL](TLS)
 
 ### Usage
-_Tessera's features and how it works_
-
 [How Tessera works](How-Tessera-works)
 
 [Interface & API](Interface-&-API)
