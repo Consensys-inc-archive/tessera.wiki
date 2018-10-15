@@ -1,4 +1,4 @@
-The private/public key pairs used by Tessera can be [stored](Generating-&-securing-keys) in and [retrieved](Keys) from a key vault, preventing the need to store the keys locally.  Currently the following vaults are supported:
+The private/public key pairs used by Tessera can be [stored](Generating-&-securing-keys) in and [retrieved](Keys) from a key vault, preventing the need to store the keys locally.  The following vaults are currently supported:
 * [Microsoft Azure Key Vault](https://azure.microsoft.com/en-gb/services/key-vault/)
 
 This page details how to set up and configure a Key Vault for use with Tessera.
@@ -44,7 +44,7 @@ A Key Vault has now been created that can be used to store secrets.
 ### Configuring the vault to work with Tessera
 Azure uses an Active Directory system to grant access to services.  We will create an 'application' that we will authorise to use the vault.  We will provide the credentials created as a result of this to authenticate our Tessera instance to use the key vault.  
 
-In order to for the vault to be accessible by Tessera the following steps must be carried out:
+In order for the vault to be accessible by Tessera, the following steps must be carried out:
 1. Log in to the Azure Portal
 1. Select `Azure Active Directory` from the sidebar 
 1. Select `App registrations`, `New application registration` and complete the registration process. **Make note of the `Application ID`**.
