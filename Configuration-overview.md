@@ -7,13 +7,13 @@ Many configuration options can be overriden using the command-line.  See the [Us
 A sample configuration file can be found [here](Sample-configuration).
 
 # Configuration options
-The configuration options are explained in more detail in this section.  Configuration options that require more than a brief explanation are covered in separate pages that can be accessed from the sidebar.
+The configuration options are explained in more detail in this section.  Configuration options that require more than a brief explanation are covered in separate pages.
 
 ### Cryptographic Keys
 See [Keys page](Keys).
 
 ### TLS/SSL
-See [TLS](TLS) page.
+See [TLS/SSL](TLS) page.
 
 ### Whitelist
 If set to true, the `peers` list will be used as the whitelisted urls for the Tessera node:

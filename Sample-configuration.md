@@ -53,6 +53,9 @@ Below is a sample configuration json documenting the datatypes for each attribut
       "String..."
     ],
     "passwordFile": "Path",
+    "azureKeyVaultConfig": {
+      "url": "Azure Key Vault url"
+    },
     "keyData": [
       {
         "config": {
@@ -73,8 +76,10 @@ Below is a sample configuration json documenting the datatypes for each attribut
         },
         "privateKey": "String",
         "privateKeyPath": "Path",
+        "azureVaultPrivateKeyId": "String",
         "publicKey": "String",
-        "publicKeyPath": "Path"
+        "publicKeyPath": "Path",
+        "azureVaultPublicKeyId": "String"
       }
     ]
   },

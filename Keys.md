@@ -82,12 +82,12 @@ The keys in the pair are stored as secrets in an Azure Key Vault.  This requires
 ```
 "keys": {
     "azureKeyVaultConfig": {
-        "url": "https://tessera-vault.vault.azure.net"
+        "url": "https://my-vault.vault.azure.net"
     },
     "keyData": [
         {
-            "azureVaultPrivateKeyId": "2Key",
-            "azureVaultPublicKeyId": "2Pub"
+            "azureVaultPrivateKeyId": "Key",
+            "azureVaultPublicKeyId": "Pub"
         }
     ]
 }
