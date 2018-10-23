@@ -65,16 +65,16 @@ Password update can be used in multiple ways.  Running any of these commands wil
 
 1. Add a password to an unlocked key
     ```
-    tessera --keys.keyData.privateKeyPath /path/to/.key
+    tessera -updatepassword --keys.keyData.privateKeyPath /path/to/.key
     ```
     
 1. Change the password of a locked key.  This requires providing the current password for the key (either inline or as a file)
     ```
-    tessera --keys.keyData.privateKeyPath /path/to/.key --keys.passwords <password>
+    tessera -updatepassword --keys.keyData.privateKeyPath /path/to/.key --keys.passwords <password>
     ```
     or
     ```
-    tessera --keys.keyData.privateKeyPath /path/to/.key --keys.passwordFile /path/to/pwds
+    tessera -updatepassword --keys.keyData.privateKeyPath /path/to/.key --keys.passwordFile /path/to/pwds
     ```
 
 1. Use different Argon2 options from the defaults when updating the password
