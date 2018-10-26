@@ -36,7 +36,7 @@ We currently have an implementation of gRPC for peer node communication as exper
 
 - `communicationType` - possible values are `REST`, `GRPC`. Default value is `REST`.
 
-Please note that communication between Quorum and Tessera are still via unix socket. This communication flag provides additional options for Tessera peer-to-peer communication. If gRPC is the option specified, please ensure the peers urls are provided with the correct ports (gRPC port).
+Please note that communication between Quorum and Tessera are still via unix socket. This communication flag provides additional options for Tessera peer-to-peer communication. If gRPC is the option specified, please ensure the peers urls are provided with the appropriate ports.
 
 
 ## API Details
