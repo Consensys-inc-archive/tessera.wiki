@@ -11,7 +11,7 @@ Below is a sample configuration json documenting the datatypes for each attribut
     "hostName": "url e.g. http://127.0.0.1:9001/",
     "port": "int",
     "grpcPort": "int",
-    "communicationType": "enum REST,GRPC,UNIX_SOCKET"
+    "communicationType": "enum REST,GRPC"
     "sslConfig": {
       "tls": "enum STRICT,OFF",
       "generateKeyStoreIfNotExisted": "boolean",
