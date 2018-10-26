@@ -34,7 +34,7 @@ We currently have an implementation of gRPC for peer node communication as exper
 
 - `grpcPort` - when this value is specified, Tessera node will start a gRPC server listening on this port. The normal `port` value would still be used for starting REST server.
 
-- `communicationType` - possible values are `REST`, `GRPC`. Default value is `REST.
+- `communicationType` - possible values are `REST`, `GRPC`. Default value is `REST`.
 
 Please note that communication between Quorum and Tessera are still via unix socket. This communication flag provides additional options for Tessera peer-to-peer communication. If gRPC is the option specified, please ensure the peers urls are provided with the correct ports (gRPC port).
 
