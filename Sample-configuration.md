@@ -10,6 +10,7 @@ Below is a sample configuration json documenting the datatypes for each attribut
   "server": {
     "hostName": "url e.g. http://127.0.0.1:9001/",
     "port": "int",
+    "grpcPort": "int",
     "communicationType": "enum REST,GRPC,UNIX_SOCKET"
     "sslConfig": {
       "tls": "enum STRICT,OFF",
