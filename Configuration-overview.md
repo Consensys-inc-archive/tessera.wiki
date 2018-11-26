@@ -2,7 +2,7 @@
 
 A `.json` file including required configuration details must be provided using the `-configfile` command-line property when starting Tessera.
 
-Many configuration options can be overriden using the command-line.  See the [Using CLI to override config](Using-CLI-to-override-config) page for more information.
+Many configuration options can be overridden using the command-line.  See the [Using CLI to override config](Using-CLI-to-override-config) page for more information.
 
 A sample configuration file can be found [here](Sample-configuration).
 
@@ -41,7 +41,7 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
 ```
 
 ### Peers
-A list of URLs used by Tessera to communicate with other nodes.  Peer info is shared between nodes during runtime, but at least 1 URL must be provided so that the node can begin communications with the network.
+A list of URLs used by Tessera to communicate with other nodes.  Peer info is shared between nodes during runtime (however, please note the section on `Peer Discovery` below). At least 1 URL must be provided so that the node can begin communications with the network.
 ```
 "peer": [
   {
@@ -54,6 +54,12 @@ A list of URLs used by Tessera to communicate with other nodes.  Peer info is sh
     "url": "http://myhost.com:9002"
   }
 ]
+```
+
+### Disabling Peer Discovery
+If peer discovery is disabled, then **only** peers defined in the configuration file will be communicated with; any peers notified by other nodes will be ignored. This allows nodes to be 'locked down' if desired.
+```
+"disablePeerDiscovery": true
 ```
 
 ### Unix socket file
