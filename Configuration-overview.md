@@ -56,10 +56,16 @@ A list of URLs used by Tessera to communicate with other nodes.  Peer info is sh
 ]
 ```
 
-### Disabling Peer Discovery
+### Disabling peer discovery
 If peer discovery is disabled, then **only** peers defined in the configuration file will be communicated with; any peers notified by other nodes will be ignored. This allows nodes to be 'locked down' if desired.
 ```
 "disablePeerDiscovery": true
+```
+
+### Always send to
+It is possible to configure a node that will be sent a copy of every transaction, even if it is not specified as a party to the transaction. This could be used, for example, to send a copy of every transaction to a node for audit purposes.
+```
+"alwaysSendTo": true
 ```
 
 ### Unix socket file
