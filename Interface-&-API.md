@@ -16,6 +16,19 @@ The following endpoints are advertised on this interface:
 - `/partyinfo`
 - `/delete`
 
+### Third Party HTTP (Public API)
+
+Tessera nodes communicate with third parties for:
+
+- storing encrypted payloads
+
+The following endpoints are advertised on this interface:
+
+- `/version`
+- `/upcheck`
+- `/storeraw`
+
+
 ### Unix Domain Socket (Private API)
 
 Quorum uses this API to:
@@ -27,6 +40,7 @@ The following endpoints are advertised on this interface:
 - `/upcheck`
 - `/sendraw`
 - `/receiveraw`
+- `/sendsignedtx`
 
 ### gRPC (for inter-node communication)
 
@@ -64,6 +78,14 @@ Please note that communication between Quorum and Tessera are still via unix soc
 **`sendraw`** - _Send transaction bytestring_
 
 - Send transaction payload bytestring from Quorum to Tessera node. Tessera sends the transaction hash in the response back. 
+
+**`sendsignedtx`** - _Distribute signed transaction payload_
+
+- Send transaction payload identified by hash (returned by storeraw) from Quorum to Tessera node. Tessera sends the transaction hash in the response back. 
+
+**`storeraw`** - _Store transaction bytestring_
+
+- Store transaction bytestring from a third party to Tessera node. Tessera sends the transaction hash in the response back. 
 
 **`receiveraw`** - _Receive transaction bytestring_ 
 
