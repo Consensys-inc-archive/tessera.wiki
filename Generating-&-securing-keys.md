@@ -6,7 +6,10 @@ Key generation can be used in multiple ways:
     ```
     tessera -keygen
     ```
-
+    This command will require interactive input for passwords. If you wish to generate an unlocked key, /dev/null can be used for stdin to tell the application not to expect any input:
+     ```
+    tessera -keygen < /dev/null
+    ```
     The `-filename` option can be used to specify alternate filepaths.  Multiple key pairs can be generated at the same time by providing a comma-separated list of values:
     ```
     tessera -keygen -filename /path/to/key1,/path/to/key2
