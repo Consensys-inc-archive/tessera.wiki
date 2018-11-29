@@ -36,9 +36,7 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
   "hostName": "<Hostname to advertise. Includes url scheme e.g. http://myhost.com>",
   "port": "<Port that will be used to expose Tessera services (Same as port defined in hostName)>",
   "bindingAddress": "<Full interface to bind to. Includes URL scheme and port. e.g. http://0.0.0.0:9999>"
-  "sslConfig": {
-
-  }
+  "sslConfig": <...>
 }
 ```
 
@@ -47,9 +45,7 @@ If the address to advertise keys on is the same as the address you wish to bind 
 "server": {
   "hostName": "http://myhost.com",
   "port": "9999",
-  "sslConfig": {
-    "tls": "off"
-  }
+  "sslConfig": <...>
 }
 ```
 
@@ -59,9 +55,7 @@ but if you wish to bind to a different address that you will advertise keys on, 
   "hostName": "http://myhost.com",
   "port": "9999",
   "bindingAddress": "http://0.0.0.0:9999"
-  "sslConfig": {
-    "tls": "off"
-  }
+  "sslConfig": <...>
 }
 ```
 
