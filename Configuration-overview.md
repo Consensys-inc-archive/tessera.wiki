@@ -26,8 +26,7 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
 "jdbc": {
   "url": "[JDBC URL]",
   "username": "[JDBC UserName]",
-  "password": "[JDBC Password]",
-  "autoCreateTables": [boolean]
+  "password": "[JDBC Password]"
 }
 ```
 
