@@ -112,7 +112,7 @@ The Trust Mode for both client and server must also be specified. Multiple trust
   ```
   "sslConfig" : {
     "tls" : "STRICT",
-    "generateKeyStoreIfNotExisted" : "true",
+    "generateKeyStoreIfNotExisted" : "false", //You can't generate stores when using CA
     "serverKeyStore" : "server-keystore",
     "serverKeyStorePassword" : "tessera",
     "serverTrustStore" : "server-truststore",
