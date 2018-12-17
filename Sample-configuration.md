@@ -1,5 +1,5 @@
 Below is a sample configuration json documenting the datatypes for each attribute.  Examples of config files can also be found in the codebase. 
-```
+```json
 {
   "useWhiteList": "boolean",
   "jdbc": {
@@ -11,7 +11,7 @@ Below is a sample configuration json documenting the datatypes for each attribut
     "hostName": "url e.g. http://127.0.0.1:9001/",
     "port": "int",
     "grpcPort": "int",
-    "communicationType": "enum REST,GRPC"
+    "communicationType": "enum REST,GRPC",
     "sslConfig": {
       "tls": "enum STRICT,OFF",
       "generateKeyStoreIfNotExisted": "boolean",
@@ -58,6 +58,12 @@ Below is a sample configuration json documenting the datatypes for each attribut
     "azureKeyVaultConfig": {
       "url": "Azure Key Vault url"
     },
+    "hashicorpKeyVaultConfig": {
+        "url": "Hashicorp Vault url",
+        "approlePath": "String (defaults to 'approle' if not set)",
+        "tlsKeyStorePath": "Path to jks key store",
+        "tlsTrustStorePath": "Path to jks trust store"
+    },
     "keyData": [
       {
         "config": {
@@ -81,7 +87,12 @@ Below is a sample configuration json documenting the datatypes for each attribut
         "azureVaultPrivateKeyId": "String",
         "publicKey": "String",
         "publicKeyPath": "Path",
-        "azureVaultPublicKeyId": "String"
+        "azureVaultPublicKeyId": "String",
+        "hashicorpVaultSecretEngineName": "String",
+        "hashicorpVaultSecretName": "String",
+        "hashicorpVaultSecretVersion": "Integer (defaults to 0 (latest) if not set)",
+        "hashicorpVaultPrivateKeyId": "String",
+        "hashicorpVaultPublicKeyId": "String"
       }
     ]
   },

@@ -7,7 +7,13 @@ You can use existing private/public key pairs as well as use Tessera to generate
     "passwordFile": "Path",
     "azureKeyVaultConfig": {
         "url": "Url"
-    }, 
+    },
+    "hashicorpKeyVaultConfig": {
+        "url": "Url",
+        "approlePath": "String",
+        "tlsKeyStorePath": "Path",
+        "tlsTrustStorePath": "Path" 
+    },
     "keyData": [
         {
             //The data for a private/public key pair
@@ -95,7 +101,35 @@ The keys in the pair are stored as secrets in an Azure Key Vault.  This requires
 
 > Environment variables must be set if using an Azure Key Vault, for more information see [Setting up a key vault](Setting-up-a-key-vault)
 
-#### 4. Filesystem key pairs   
+#### 4. Hashicorp Vault key pairs
+The keys in the pair are stored as a secret in a Hashicorp Vault.  Additional configuration can also be provided if the Vault is configured to use TLS and if the AppRole auth method is being used at a different path to the default (`approle`):
+```
+"hashicorpKeyVaultConfig": {
+    "url": "https://localhost:8200",
+    "tlsKeyStorePath": "/path/to/keystore.jks",
+    "tlsTrustStorePath": "/path/to/truststore.jks",
+    "approlePath": "not-default",
+},
+"keyData": [
+    {
+        "hashicorpVaultSecretEngineName": "engine",
+        "hashicorpVaultSecretName": "secret",
+        "hashicorpVaultSecretVersion": 1,
+        "hashicorpVaultPrivateKeyId": "privateKey",
+        "hashicorpVaultPublicKeyId": "publicKey",
+    }
+]
+```
+
+This example configuration will retrieve version 1 of the secret `engine/secret` from Vault and its corresponding values for `privateKey` and `publicKey`.  
+
+If no `hashicorpVaultSecretVersion` is provided then the latest version for the secret will be retrieved by default.
+
+Tessera requires TLS certificates and keys to be stored in `.jks` Java keystore format. 
+
+> Environment variables must be set if using a Hashicorp Vault and a version 2 K/V secret engine must be enabled.  For more information see [Setting up a key vault](Setting-up-a-key-vault).
+
+#### 5. Filesystem key pairs   
 The keys in the pair are stored in files:
 ```
 "keys": {
