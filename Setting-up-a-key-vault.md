@@ -88,7 +88,7 @@ listener "tcp" {
 #### Auth methods
 Tessera directly supports the [AppRole](https://www.vaultproject.io/docs/auth/approle.html) auth method.  If required, other auth methods can be used by logging in outside of Tessera (e.g. using the HTTP API) and providing the resulting vault token to Tessera.  See the *Enabling Tessera to use the vault* section below for more information.
 
-When using AppRole, Tessera assumes the default auth path to be `/approle`, however this value can be overwritten.  See [Keys](Keys) for more information.
+When using AppRole, Tessera assumes the default auth path to be `approle`, however this value can be overwritten.  See [Keys](Keys) for more information.
 
 #### Policies
 To be able to carry out all possible interactions with a Vault, Tessera requires the following policy capabilities: `["create", "update", "read"]`.  A subset of these capabilities can be configured if not all functionality is required.
@@ -112,4 +112,4 @@ If using a Hashicorp Vault, Tessera requires certain environment variables to be
 - If using the root token or you already have a token due to authorising with an alternative method, set:
   1. `HASHICORP_TOKEN`
 
-If using TLS, additional environment variables must be set.  See [Keys](Keys) for more information as well as details of the Tessera configuration required to retrieve keys from a Vault.
+> If using TLS additional environment variables must be set.  See [Keys](Keys) for more information as well as details of the Tessera configuration required to retrieve keys from a Vault.

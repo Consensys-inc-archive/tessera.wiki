@@ -125,9 +125,11 @@ This example configuration will retrieve version 1 of the secret `engine/secret`
 
 If no `hashicorpVaultSecretVersion` is provided then the latest version for the secret will be retrieved by default.
 
-Tessera requires TLS certificates and keys to be stored in `.jks` Java keystore format. 
+Tessera requires TLS certificates and keys to be stored in `.jks` Java keystore format.  If the `.jks` files are password protected then the following environment variables must be set: 
+* `HASHICORP_CLIENT_KEYSTORE_PWD`
+* `HASHICORP_CLIENT_TRUSTSTORE_PWD` 
 
-> Environment variables must be set if using a Hashicorp Vault and a version 2 K/V secret engine must be enabled.  For more information see [Setting up a key vault](Setting-up-a-key-vault).
+> If using a Hashicorp Vault additional environment variables must be set and a version 2 K/V secret engine must be enabled.  For more information see [Setting up a key vault](Setting-up-a-key-vault).
 
 #### 5. Filesystem key pairs   
 The keys in the pair are stored in files:
