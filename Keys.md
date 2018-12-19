@@ -160,4 +160,5 @@ The contents of the private key file must contain the private key in the config 
 ```
 ## Multiple Keys
 If wished, multiple key pairs can be specified for a Tessera node. In this case, any one of the public keys can be used to address a private transaction to that node. Tessera will sequentially try each key to find one that can decrypt the payload. This can be used, for example, to simplify key rotation.
+
 Note that multiple key pairs can only be set up within the configuration file, not via separate filesystem key files.
