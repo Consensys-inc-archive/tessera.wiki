@@ -11,6 +11,7 @@ If you wish to generate an unlocked key, `/dev/null` can be used for stdin to te
      ```
     tessera -keygen < /dev/null
     ```
+
 Or for version 0.7 and before:
      ```
     printf "\n\n" | tessera -keygen
