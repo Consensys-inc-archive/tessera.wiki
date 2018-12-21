@@ -9,10 +9,10 @@ Key generation can be used in multiple ways:
     This command will require interactive input for passwords. 
 If you wish to generate an unlocked key, `/dev/null` can be used for stdin to tell the application not to expect any input (version 0.8 only):
     ```
+    # Version 0.8+
     tessera -keygen < /dev/null
-    ```
-Or for version 0.7 and before:
-    ```
+
+    # Version 0.7.x or before
     printf "\n\n" | tessera -keygen
     ```
 
