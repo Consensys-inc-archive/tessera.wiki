@@ -10,6 +10,8 @@ over a public API.
     * The new node will then reach out to the peers in this list, sharing details of the nodes it knows about and receiving details of the nodes they know about.
     * In this way, a node will eventually have the details of each node in the network.
 
+* On startup, a node will also retrieve all transactions from its peers where it is a participant. This is used to ensure that it is full in sync.
+
 * A heartbeat is sent between Tessera nodes every two seconds to ensure synchronization. Each node will maintain the same public key registry after synchronization and can start sending messages to any known public key.
 
 * When a Quorum node starts up, it connects to its local Tessera node, enabling it to process private transactions.
