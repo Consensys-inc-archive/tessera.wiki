@@ -93,11 +93,15 @@ The keys in the pair are stored as secrets in an Azure Key Vault.  This requires
     "keyData": [
         {
             "azureVaultPrivateKeyId": "Key",
-            "azureVaultPublicKeyId": "Pub"
+            "azureVaultPublicKeyId": "Pub",
+            "azureVaultPublicKeyVersion": "bvfw05z4cbu11ra2g94e43v9xxewqdq7",
+            "azureVaultPrivateKeyVersion": "0my1ora2dciijx5jq9gv07sauzs5wjo2"
         }
     ]
 }
 ```
+
+This example configuration will retrieve the specified versions of the secrets `Key` and `Pub` from the key vault.  If no version is specified then the latest version of the secret is retrieved.
 
 > Environment variables must be set if using an Azure Key Vault, for more information see [Setting up a key vault](Setting-up-a-key-vault)
 
