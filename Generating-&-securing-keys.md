@@ -16,7 +16,7 @@ If you wish to generate an unlocked key, `/dev/null` can be used for stdin to te
     printf "\n\n" | tessera -keygen
     ```
 
-The `-filename` option can be used to specify alternate filepaths.  Multiple key pairs can be generated at the same time by providing a comma-separated list of values:
+    The `-filename` option can be used to specify alternate filepaths.  Multiple key pairs can be generated at the same time by providing a comma-separated list of values:
     ```
     tessera -keygen -filename /path/to/key1,/path/to/key2
     ```
