@@ -83,7 +83,7 @@ Please note that communication between Quorum and Tessera are still via unix soc
 
 **`send`** - _Send transaction bytestring_
 
-- Similar to sendraw however transaction payload is in json format. Please see our [Swagger documentation](https://jpmorganchase.github.io/tessera-swagger/index.html) for object model.
+- Similar to sendraw however request payload is in json format. Please see our [Swagger documentation](https://jpmorganchase.github.io/tessera-swagger/index.html) for object model.
 
 **`sendsignedtx`** - _Distribute signed transaction payload_
 
@@ -99,7 +99,7 @@ Please note that communication between Quorum and Tessera are still via unix soc
 
 **`receive`** - _Receive transaction bytestring_
 
-- Similar to receiveraw however transaction payload is in json format. Please see our [Swagger documentation](https://jpmorganchase.github.io/tessera-swagger/index.html) for object model.
+- Similar to receiveraw however request payload is in json format. Please see our [Swagger documentation](https://jpmorganchase.github.io/tessera-swagger/index.html) for object model.
 
 **`delete`** - _Delete a transaction_ 
 
