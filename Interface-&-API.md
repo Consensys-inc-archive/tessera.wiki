@@ -39,7 +39,9 @@ The following endpoints are advertised on this interface:
 - `/version`
 - `/upcheck`
 - `/sendraw`
+- `/send`
 - `/receiveraw`
+- `/receive`
 - `/sendsignedtx`
 
 ### gRPC (for inter-node communication)
@@ -79,6 +81,10 @@ Please note that communication between Quorum and Tessera are still via unix soc
 
 - Send transaction payload bytestring from Quorum to Tessera node. Tessera sends the transaction hash in the response back. 
 
+**`send`** - _Send transaction bytestring_
+
+- Similar to sendraw however transaction payload is in json format. Please see our [Swagger documentation](https://jpmorganchase.github.io/tessera-swagger/index.html) for object model.
+
 **`sendsignedtx`** - _Distribute signed transaction payload_
 
 - Send transaction payload identified by hash (returned by storeraw) from Quorum to Tessera node. Tessera sends the transaction hash in the response back. 
@@ -90,6 +96,10 @@ Please note that communication between Quorum and Tessera are still via unix soc
 **`receiveraw`** - _Receive transaction bytestring_ 
 
 - Receive decrypted bytestring of the transaction payload from Tessera to Quorum for transactions it is party to.
+
+**`receive`** - _Receive transaction bytestring_
+
+- Similar to receiveraw however transaction payload is in json format. Please see our [Swagger documentation](https://jpmorganchase.github.io/tessera-swagger/index.html) for object model.
 
 **`delete`** - _Delete a transaction_ 
 
