@@ -52,7 +52,7 @@ If you wish to generate an unlocked key, `/dev/null` can be used for stdin to te
     tessera -keygen -keygenvaulttype HASHICORP -keygenvaulturl <url> \
        -keygenvaultsecretengine secretEngine -filename myNode/keypairA,myNode/keypairB 
     ```
-    Saving a new key pair to an existing secret will overwrite the values stored at that secret.  Previous versions of secrets may be retained and be retrievable by Tessera depending on how the K/V secrets engine is configured.  See [Keys](Keys) for more information on configuring Tessera for use with Vault.
+    **Saving a new key pair to an existing secret will overwrite the values stored at that secret.  Previous versions of secrets may be retained and be retrievable by Tessera depending on how the K/V secrets engine is configured.  See [Keys](Keys) for more information on configuring Tessera for use with Vault.**
     
     > Environment variables must be set if using a Hashicorp Vault, and a version 2 K/V secret engine must be enabled.  For more information see [Setting up a key vault](Setting-up-a-key-vault).
 
