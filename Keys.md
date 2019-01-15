@@ -101,7 +101,7 @@ The keys in the pair are stored as secrets in an Azure Key Vault.  This requires
 }
 ```
 
-This example configuration will retrieve the specified versions of the secrets `Key` and `Pub` from the key vault.  If no version is specified then the latest version of the secret is retrieved.
+This example configuration will retrieve the specified versions of the secrets `Key` and `Pub` from the key vault with DNS name `https://my-vault.vault.azure.net`.    If no version is specified then the latest version of the secret is retrieved.
 
 > Environment variables must be set if using an Azure Key Vault, for more information see [Setting up an Azure Key Vault](Setting-up-an-Azure-Key-Vault)
 
