@@ -22,7 +22,9 @@
 
 [Migrating from Constellation](Migrating-from-Constellation)
 
-### Key Stores
+### Keys
+
+#### Key Stores
 [Setting up an Azure Key Vault](Setting-up-an-Azure-Key-Vault)
 
 [Setting up a Hashicorp Vault](Setting-up-a-Hashicorp-Vault)
