@@ -33,7 +33,7 @@ If you wish to generate an unlocked key, `/dev/null` can be used for stdin to te
     
     **Note: If saving new keys with the same ID as keys that already exist in the vault, the existing keys will be replaced by the newer version.**
     
-    > Environment variables must be set if using an Azure Key Vault, for more information see [Setting up a key vault](Setting-up-a-key-vault)
+    > Environment variables must be set if using an Azure Key Vault, for more information see [Setting up an Azure key vault](Setting-up-an-Azure-Key-Vault)
     
 1. Generate a key pair and save to a Hashicorp Vault at the secret path `secretEngine/secretName` with IDs `publicKey` and `privateKey`:
     ```bash
@@ -54,7 +54,7 @@ If you wish to generate an unlocked key, `/dev/null` can be used for stdin to te
     ```
     **Saving a new key pair to an existing secret will overwrite the values stored at that secret.  Previous versions of secrets may be retained and be retrievable by Tessera depending on how the K/V secrets engine is configured.  See [Keys](Keys) for more information on configuring Tessera for use with Vault.**
     
-    > Environment variables must be set if using a Hashicorp Vault, and a version 2 K/V secret engine must be enabled.  For more information see [Setting up a key vault](Setting-up-a-key-vault).
+    > Environment variables must be set if using a Hashicorp Vault, and a version 2 K/V secret engine must be enabled.  For more information see [Setting up a Hashicorp Vault](Setting-up-a-Hashicorp-Vault).
 
 1. Generate a key pair, save to files and then start Tessera using a provided config
     ```

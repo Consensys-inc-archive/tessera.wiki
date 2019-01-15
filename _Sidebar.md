@@ -22,9 +22,12 @@
 
 [Migrating from Constellation](Migrating-from-Constellation)
 
-### Other
-[Setting up a key vault](Setting-up-a-key-vault)
+### Key Stores
+[Setting up an Azure Key Vault](Setting-up-an-Azure-Key-Vault)
 
+[Setting up a Hashicorp Vault](Setting-up-a-Hashicorp-Vault)
+
+### Other
 [What's next](What's-next)
 
 [Developer notes](Developer-notes)

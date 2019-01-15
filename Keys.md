@@ -103,7 +103,7 @@ The keys in the pair are stored as secrets in an Azure Key Vault.  This requires
 
 This example configuration will retrieve the specified versions of the secrets `Key` and `Pub` from the key vault.  If no version is specified then the latest version of the secret is retrieved.
 
-> Environment variables must be set if using an Azure Key Vault, for more information see [Setting up a key vault](Setting-up-a-key-vault)
+> Environment variables must be set if using an Azure Key Vault, for more information see [Setting up an Azure Key Vault](Setting-up-an-Azure-Key-Vault)
 
 #### 4. Hashicorp Vault key pairs
 The keys in the pair are stored as a secret in a Hashicorp Vault.  Additional configuration can also be provided if the Vault is configured to use TLS and if the AppRole auth method is being used at a different path to the default (`approle`):
@@ -133,7 +133,7 @@ Tessera requires TLS certificates and keys to be stored in `.jks` Java keystore 
 * `HASHICORP_CLIENT_KEYSTORE_PWD`
 * `HASHICORP_CLIENT_TRUSTSTORE_PWD` 
 
-> If using a Hashicorp Vault additional environment variables must be set and a version 2 K/V secret engine must be enabled.  For more information see [Setting up a key vault](Setting-up-a-key-vault).
+> If using a Hashicorp Vault additional environment variables must be set and a version 2 K/V secret engine must be enabled.  For more information see [Setting up a Hashicorp Vault](Setting-up-a-Hashicorp-Vault).
 
 #### 5. Filesystem key pairs   
 The keys in the pair are stored in files:
