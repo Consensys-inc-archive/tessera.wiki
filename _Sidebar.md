@@ -20,7 +20,7 @@
 
 ### Keys
 
-[Keys](Key configuration)
+[Keys](Keys)
 
 [Generating & securing keys](Generating-&-securing-keys)
 
