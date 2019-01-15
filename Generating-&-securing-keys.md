@@ -21,7 +21,7 @@ If you wish to generate an unlocked key, `/dev/null` can be used for stdin to te
     tessera -keygen -filename /path/to/key1,/path/to/key2
     ```
 
-1. Generate a key pair and save to an Azure Key Vault as secrets with IDs `Pub` and `Key`:
+1. Generate a key pair and save to an Azure Key Vault, with DNS name `<url>`, as secrets with IDs `Pub` and `Key`:
     ```
     tessera -keygen -keygenvaulttype AZURE -keygenvaulturl <url>
     ```
