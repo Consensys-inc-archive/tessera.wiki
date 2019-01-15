@@ -7,8 +7,6 @@
 
 [Using CLI to override config](Using-CLI-to-override-config)
 
-[Keys](Keys)
-
 [TLS/SSL](TLS)
 
 ### Usage
@@ -16,15 +14,16 @@
 
 [Interface & API](Interface-&-API)
 
-[Generating & securing keys](Generating-&-securing-keys)
-
 [Monitoring](Monitoring)
 
 [Migrating from Constellation](Migrating-from-Constellation)
 
 ### Keys
 
-#### Key Stores
+[Keys](Key configuration)
+
+[Generating & securing keys](Generating-&-securing-keys)
+
 [Setting up an Azure Key Vault](Setting-up-an-Azure-Key-Vault)
 
 [Setting up a Hashicorp Vault](Setting-up-a-Hashicorp-Vault)
