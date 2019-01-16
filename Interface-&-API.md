@@ -85,13 +85,13 @@ Please note that communication between Quorum and Tessera are still via unix soc
 
 - Similar to sendraw however request payload is in json format. Please see our [Swagger documentation](https://jpmorganchase.github.io/tessera-swagger/index.html) for object model.
 
-**`sendsignedtx` - _Distribute signed transaction payload_**
-
-- **Send transaction payload identified by hash (returned by storeraw) from Quorum to Tessera node. Tessera sends the transaction hash in the response back.** 
-
 **`storeraw` - _Store transaction bytestring_**
 
 - **Store transaction bytestring from a third party to Tessera node. Tessera sends the transaction hash in the response back.**
+
+**`sendsignedtx` - _Distribute signed transaction payload_**
+
+- **Send transaction payload identified by hash (returned by storeraw) from Quorum to Tessera node. Tessera sends the transaction hash in the response back.** 
 
 **`receiveraw`** - _Receive transaction bytestring_ 
 
