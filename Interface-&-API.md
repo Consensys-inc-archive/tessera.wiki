@@ -14,7 +14,6 @@ The following endpoints are advertised on this interface:
 - `/push`
 - `/resend`
 - `/partyinfo`
-- `/delete`
 
 ### Third Party HTTP (Public API)
 
@@ -75,7 +74,8 @@ Please note that communication between Quorum and Tessera are still via unix soc
 
 **`partyinfo`** - _Retrieve details of known nodes_
 
-- Request public keys/url of all known peer nodes.
+- GET: Request public keys/url of all known peer nodes.
+- POST: accepts a stream that contains the caller node's network information, and returns a merged copy with the callee node's network information
 
 **`sendraw`** - _Send transaction bytestring_
 
