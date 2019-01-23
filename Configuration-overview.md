@@ -31,6 +31,10 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
 ```
 
 ### Server
+There are 2 sets of server settings that can be used.
+
+#### Legacy settings
+Legacy settings were used in versions prior to 0.8, but will continue to work in the current version. They are considered deprecated, so be warned that any future version may remove them.
 ```
 "server": {
   "hostName": "<Hostname to advertise. Includes url scheme e.g. http://myhost.com>",
@@ -56,6 +60,50 @@ but if you wish to bind to a different address that you will advertise keys on, 
   "port": "9999",
   "bindingAddress": "http://0.0.0.0:9999"
   "sslConfig": <...>
+}
+```
+
+#### Modular settings
+The new server settings split various parts of the application to only run on certain interfaces, giving more granular control.
+
+The settings are a list of servers to start, such as:
+```
+"serverConfigs": [
+   ...<server settings>...
+]
+```
+
+There are 4 server types: `P2P`, `Q2T`, `ThirdParty`, `ADMIN`.
+When defining a set of server settings, you define it for a particular server type.
+
+An individual server settings definition for an **HTTP** server looks like:
+```
+{
+    "app": "<app type>",  //The app type for this server, one of P2P, Q2T, ThirdParty, ADMIN
+    "enabled": <boolean>, //Whether the server is enabled
+    "serverSocket":{
+        "type": "INET",
+        "port": <int>, //The post to advertise and bind on (if binding address not set)
+        "hostName": <string> // The hostname to advertise and bind on (if binding address not set)
+    },
+    "communicationType" : <enum>, // One of "REST" or "GRPC"
+    "bindingAddress": <string> //An address to bind the server to that overrides the one defined above
+    "sslConfig": {
+       ...<SSL settings, see above>...
+    }
+}
+```
+
+and for **Unix Socket** servers
+```
+{
+    "app": "<app type>",  //The app type for this server, one of P2P, Q2T, ThirdParty, ADMIN
+    "enabled": <boolean>, //Whether the server is enabled
+    "serverSocket":{
+        "type":"UNIX",
+        "path": <string> //the path of the unix socket to create
+    },
+    "communicationType" : <enum> // One of "UNIX_SOCKET"
 }
 ```
 
