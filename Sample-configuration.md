@@ -1,5 +1,6 @@
 Below is a sample configuration json documenting the datatypes for each attribute.  Examples of config files can also be found in the codebase. 
-#Legacy settings
+
+# Legacy settings
 ```json
 {
   "useWhiteList": "boolean",
@@ -106,7 +107,7 @@ Below is a sample configuration json documenting the datatypes for each attribut
 }
 ```
 
-#Modular settings
+# Modular settings
 ```json
 {
   "useWhiteList": "boolean",
