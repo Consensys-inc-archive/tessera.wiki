@@ -131,7 +131,7 @@ Below is a sample configuration json documenting the datatypes for each attribut
             "enabled": true,
             "serverSocket":{
                 "type":"UNIX",
-                "path":"/Users/peter/IdeaProjects/quorum-examples/examples/7nodes/qdata/c1/tm.ipc"
+                "path":"/tmp/tm.ipc"
             },
             "communicationType" : "UNIX_SOCKET"
         },
@@ -144,22 +144,32 @@ Below is a sample configuration json documenting the datatypes for each attribut
                 "hostName": "http://localhost"
             },
             "sslConfig": {
-                "tls": "OFF",
-                "generateKeyStoreIfNotExisted": true,
-                "serverKeyStore": "/Users/peter/IdeaProjects/quorum-examples/examples/7nodes/qdata/c1/server1-keystore",
-                "serverKeyStorePassword": "quorum",
-                "serverTrustStore": "/Users/peter/IdeaProjects/quorum-examples/examples/7nodes/qdata/c1/server-truststore",
-                "serverTrustStorePassword": "quorum",
-                "serverTrustMode": "TOFU",
-                "knownClientsFile": "/Users/peter/IdeaProjects/quorum-examples/examples/7nodes/qdata/c1/knownClients",
-                "clientKeyStore": "/Users/peter/IdeaProjects/quorum-examples/examples/7nodes/qdata/c1/client1-keystore",
-                "clientKeyStorePassword": "quorum",
-                "clientTrustStore": "/Users/peter/IdeaProjects/quorum-examples/examples/7nodes/qdata/c1/client-truststore",
-                "clientTrustStorePassword": "quorum",
-                "clientTrustMode": "TOFU",
-                "knownServersFile": "/Users/peter/IdeaProjects/quorum-examples/examples/7nodes/qdata/c1/knownServers"
-            },
-            "communicationType" : "REST"
+                "tls": "enum STRICT,OFF",
+                "generateKeyStoreIfNotExisted": "boolean",
+                "serverKeyStore": "Path",
+                "serverTlsKeyPath": "Path",
+                "serverTlsCertificatePath": "Path",
+                "serverKeyStorePassword": "String",
+                "serverTrustStore": "Path",
+                "serverTrustCertificates": [
+                  "Path..."
+                ],
+                "serverTrustStorePassword": "String",
+                "serverTrustMode": "Enumeration: CA, TOFU, WHITELIST, CA_OR_TOFU, NONE",
+                "clientKeyStore": "Path",
+                "clientTlsKeyPath": "Path",
+                "clientTlsCertificatePath": "Path",
+                "clientKeyStorePassword": "String",
+                "clientTrustStore": "Path",
+                "clientTrustCertificates": [
+                  "Path..."
+                ],
+                "clientTrustStorePassword": "String",
+                "clientTrustMode": "Enumeration: CA, TOFU, WHITELIST, CA_OR_TOFU, NONE",
+                "knownClientsFile": "Path",
+                "knownServersFile": "Path"
+              },
+             "communicationType" : "REST"
         }
     ],
   "peer": [
