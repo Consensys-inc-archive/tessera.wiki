@@ -11,7 +11,7 @@
     "serverTrustCertificates": [
       "[Array of truststore certificates if no truststore is defined.]"
     ],
-    "serverTrustStorePassword": "[Password required for servery trust store]",
+    "serverTrustStorePassword": "[Password required for server trust store]",
     "serverTrustMode": "[Possible values: CA, TOFU, WHITELIST, CA_OR_TOFU, NONE]",
     "clientKeyStore": "[Path to client keystore. The keystore that is used when communicating to other nodes.]",
     "clientTlsKeyPath": "[Path to client TLS Key]",
