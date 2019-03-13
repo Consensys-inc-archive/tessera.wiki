@@ -1,6 +1,11 @@
 [Home](Home)
 
 ### System components
+[How Tessera works](How-Tessera-works)
+
+#### Transaction Manager
+
+#### Enclave
 
 ### Configuration
 [Configuration Overview](Configuration-overview)
@@ -12,8 +17,6 @@
 [TLS/SSL](TLS)
 
 ### Usage
-[How Tessera works](How-Tessera-works)
-
 [Interface & API](Interface-&-API)
 
 [Monitoring](Monitoring)
