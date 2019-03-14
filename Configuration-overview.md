@@ -4,8 +4,6 @@ A `.json` file including required configuration details must be provided using t
 
 Many configuration options can be overridden using the command-line.  See the [Using CLI to override config](Using-CLI-to-override-config) page for more information.
 
-A sample configuration file can be found [here](Sample-configuration).
-
 # Configuration options
 The configuration options are explained in more detail in this section.  Configuration options that require more than a brief explanation are covered in separate pages.
 
