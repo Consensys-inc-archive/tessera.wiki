@@ -17,6 +17,7 @@
                 "port": 9081,
                 "hostName": "http://localhost"
             },
+            "bindingAddress": "String - url with port e.g. http://127.0.0.1:9081",
             "communicationType": "REST"
         },
 
@@ -38,6 +39,7 @@
                 "port": 9001,
                 "hostName": "http://localhost"
             },
+            "bindingAddress": "String - url with port e.g. http://127.0.0.1:9001",
             "sslConfig": {
                 "tls": "enum STRICT,OFF",
                 "generateKeyStoreIfNotExisted": "boolean",
