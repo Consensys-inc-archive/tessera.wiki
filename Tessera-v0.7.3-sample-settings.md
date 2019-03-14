@@ -12,6 +12,7 @@
     "hostName": "String - url e.g. http://127.0.0.1",
     "port": "int",
     "grpcPort": "int",
+    "bindingAddress": "String - url with port e.g. http://127.0.0.1:9001",
     "communicationType": "enum REST,GRPC",
 
     "sslConfig": {
