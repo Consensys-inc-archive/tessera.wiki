@@ -1,6 +1,5 @@
 Changes:
-
-
+- collapsed server socket definitions into a single property `serverAddress`
 
 ```json
 {
@@ -17,6 +16,7 @@ Changes:
             "app": "ThirdParty",
             "enabled": true,
             "serverAddress": "http://localhost:9081",
+            "bindingAddress": "String - url with port e.g. http://127.0.0.1:9081",
             "communicationType": "REST"
         },
 
@@ -31,6 +31,7 @@ Changes:
             "app": "P2P",
             "enabled": true,
             "serverAddress": "http://localhost:9001",
+            "bindingAddress": "String - url with port e.g. http://127.0.0.1:9001",
             "sslConfig": {
                 "tls": "enum STRICT,OFF",
                 "generateKeyStoreIfNotExisted": "boolean",
