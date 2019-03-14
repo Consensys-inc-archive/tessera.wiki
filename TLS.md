@@ -1,5 +1,7 @@
 ### Usage
-Communications via TLS/SSL can be enabled by setting `"tls": "STRICT"`. If the value is set to `"OFF"`, the rest of the SSL configuration will not be considered.
+Communications via TLS/SSL can be enabled by setting `"tls": "STRICT"`. 
+
+If the value is set to `"OFF"`, the rest of the SSL configuration will not be considered.
 
 > If using TLS make sure to update the hostname of the node to use `https` instead of `http`
 
