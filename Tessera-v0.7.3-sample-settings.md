@@ -1,6 +1,6 @@
 ```json
 {
-  "useWhiteList": boolean,
+  "useWhiteList": "boolean",
 
   "jdbc": {
     "url": "String",
@@ -16,7 +16,7 @@
 
     "sslConfig": {
       "tls": "enum STRICT,OFF",
-      "generateKeyStoreIfNotExisted": boolean,
+      "generateKeyStoreIfNotExisted": "boolean",
       "serverKeyStore": "Path",
       "serverTlsKeyPath": "Path",
       "serverTlsCertificatePath": "Path",
