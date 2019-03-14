@@ -1,7 +1,9 @@
-Changes:
+**Changes:**
 - collapsed server socket definitions into a single property `serverAddress`
 
 ---
+
+**Sample**
 
 ```json
 {
