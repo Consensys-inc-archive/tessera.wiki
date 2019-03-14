@@ -105,15 +105,16 @@ If peer discovery is disabled, then **only** peers defined in the configuration 
 ```
 
 ### Always send to
-It is possible to configure a node that will be sent a copy of every transaction, even if it is not specified as a party to the transaction. This could be used, for example, to send a copy of every transaction to a node for audit purposes.
+It is possible to configure a node that will be sent a copy of every transaction, even if it is not specified as a party to the transaction. This could be used, for example, to send a copy of every transaction to a node for audit purposes. Specify the public keys to forward transactions onto, and these will be included as if you had specified them on the `privateFor` field to start with.
+
 ```
-"alwaysSendTo": true
+"alwaysSendTo":["<public key 1>", "<public key 2>"]
 ```
 
 ### Unix socket file
 Path to the Unix domain socket file used to communicate between Quorum and Tessera.
 ```
-"unixSocketFile" : "/path/to/somename.ipc"
+"unixSocketFile" : "/path/to/socketfile.ipc"
 ```
 
 ### InfluxDB Config
