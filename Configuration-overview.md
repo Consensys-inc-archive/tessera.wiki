@@ -10,9 +10,6 @@ The configuration options are explained in more detail in this section.  Configu
 ### Cryptographic Keys
 See [Keys page](Keys).
 
-### TLS/SSL
-See [TLS/SSL](TLS) page.
-
 ### Whitelist
 If set to true, the `peers` list will be used as the whitelisted urls for the Tessera node:
 ```
@@ -31,13 +28,9 @@ Tessera's database uses JDBC to connect to an external database. Any valid JDBC 
 ```
 
 ### Server
-There are 2 sets of server settings that can be used.
+For server settings prior to v0.8, see [legacy settings](https://github.com/jpmorganchase/tessera/wiki/Legacy-server-settings).
 
-#### Legacy settings
-Legacy settings were used in versions prior to 0.8, but will continue to work in the current version. They are considered deprecated, so be warned that any future version may remove them. Details can be found [here](https://github.com/jpmorganchase/tessera/wiki/Legacy-server-settings).
-
-#### Modular settings
-The new server settings split various parts of the application to only run on certain interfaces, giving more granular control.
+The server settings split various parts of the application to only run on certain network interfaces, giving more granular control.
 
 The settings are a list of servers to start, such as:
 ```
@@ -80,6 +73,20 @@ and for **Unix Socket** servers
 }
 ```
 
+### TLS/SSL: server sub-config
+See [TLS/SSL](TLS) page.
+
+### InfluxDB Config: server sub-config
+Configuration details to allow Tessera to record monitoring data to a running InfluxDB instance.
+```
+"influxConfig": {
+  "hostName": "[Hostname of Influx instance]",
+  "port": "[Port of Influx instance]",
+  "pushIntervalInSecs": "[How often to push data to InfluxDB]",
+  "dbName": "[Name of InfluxDB]"
+}
+```
+
 ### Peers
 A list of URLs used by Tessera to communicate with other nodes.  Peer info is shared between nodes during runtime (however, please note the section on `Peer Discovery` below).
 ```
@@ -102,7 +109,7 @@ If peer discovery is disabled, then **only** peers defined in the configuration 
 "disablePeerDiscovery": true
 ```
 
-### Always send to
+### Always-send-to
 It is possible to configure a node that will be sent a copy of every transaction, even if it is not specified as a party to the transaction. This could be used, for example, to send a copy of every transaction to a node for audit purposes. Specify the public keys to forward transactions onto, and these will be included as if you had specified them on the `privateFor` field to start with.
 
 ```
@@ -113,15 +120,4 @@ It is possible to configure a node that will be sent a copy of every transaction
 Path to the Unix domain socket file used to communicate between Quorum and Tessera.
 ```
 "unixSocketFile" : "/path/to/socketfile.ipc"
-```
-
-### InfluxDB Config
-Configuration details to allow Tessera to record monitoring data to a running InfluxDB instance.
-```
-"influxConfig": {
-  "hostName": "[Hostname of Influx instance]",
-  "port": "[Port of Influx instance]",
-  "pushIntervalInSecs": "[How often to push data to InfluxDB]",
-  "dbName": "[Name of InfluxDB]"
-}
 ```
