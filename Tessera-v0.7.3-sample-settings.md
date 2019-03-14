@@ -1,6 +1,6 @@
 ```json
 {
-  "useWhiteList": "boolean",
+  "useWhiteList": boolean,
 
   "jdbc": {
     "url": "String",
@@ -9,14 +9,14 @@
   },
 
   "server": {
-    "hostName": "url e.g. http://127.0.0.1:9001/",
+    "hostName": "String - url e.g. http://127.0.0.1",
     "port": "int",
     "grpcPort": "int",
     "communicationType": "enum REST,GRPC",
 
     "sslConfig": {
       "tls": "enum STRICT,OFF",
-      "generateKeyStoreIfNotExisted": "boolean",
+      "generateKeyStoreIfNotExisted": boolean,
       "serverKeyStore": "Path",
       "serverTlsKeyPath": "Path",
       "serverTlsCertificatePath": "Path",
@@ -42,7 +42,7 @@
     },
 
     "influxConfig": {
-      "hostName": "url e.g. http://hostname",
+      "hostName": "String - url e.g. http://hostname",
       "port": "int",
       "pushIntervalInSecs": "int",
       "dbName": "String"
@@ -51,7 +51,7 @@
 
   "peer": [
     {
-      "url": "url e.g. http://127.0.0.1:9000/"
+      "url": "String - url e.g. http://127.0.0.1:9000/"
     }
   ],
 
