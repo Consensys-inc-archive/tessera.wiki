@@ -1,3 +1,10 @@
+**Changes:**
+- added modular server configurations
+
+---
+
+**Sample**
+
 ```json
 {
     "useWhiteList": "boolean",
