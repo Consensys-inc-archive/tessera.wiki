@@ -22,10 +22,12 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
 ```
 
 ### Database
+Tessera's database uses JDBC to connect to an external database. Any valid JDBC URL may be specified, refer to your providers details to construct a valid JDBC URL.
+
 ```
 "jdbc": {
   "url": "[JDBC URL]",
-  "username": "[JDBC UserName]",
+  "username": "[JDBC Username]",
   "password": "[JDBC Password]"
 }
 ```
@@ -34,34 +36,7 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
 There are 2 sets of server settings that can be used.
 
 #### Legacy settings
-Legacy settings were used in versions prior to 0.8, but will continue to work in the current version. They are considered deprecated, so be warned that any future version may remove them.
-```
-"server": {
-  "hostName": "<Hostname to advertise. Includes url scheme e.g. http://myhost.com>",
-  "port": "<Port that will be used to expose Tessera services (Same as port defined in hostName)>",
-  "bindingAddress": "<Full interface to bind to. Includes URL scheme and port. e.g. http://0.0.0.0:9999>"
-  "sslConfig": <...>
-}
-```
-
-If the address to advertise keys on is the same as the address you wish to bind to, then the following setup if enough:
-```
-"server": {
-  "hostName": "http://myhost.com",
-  "port": "9999",
-  "sslConfig": <...>
-}
-```
-
-but if you wish to bind to a different address that you will advertise keys on, then you must explicitly state what you wish to bind to, such as when running behind a load balancer or reverse proxy:
-```
-"server": {
-  "hostName": "http://myhost.com",
-  "port": "9999",
-  "bindingAddress": "http://0.0.0.0:9999"
-  "sslConfig": <...>
-}
-```
+Legacy settings were used in versions prior to 0.8, but will continue to work in the current version. They are considered deprecated, so be warned that any future version may remove them. Details can be found [here](https://github.com/jpmorganchase/tessera/wiki/Legacy-server-settings).
 
 #### Modular settings
 The new server settings split various parts of the application to only run on certain interfaces, giving more granular control.
@@ -108,7 +83,7 @@ and for **Unix Socket** servers
 ```
 
 ### Peers
-A list of URLs used by Tessera to communicate with other nodes.  Peer info is shared between nodes during runtime (however, please note the section on `Peer Discovery` below). At least 1 URL must be provided so that the node can begin communications with the network.
+A list of URLs used by Tessera to communicate with other nodes.  Peer info is shared between nodes during runtime (however, please note the section on `Peer Discovery` below).
 ```
 "peer": [
   {
