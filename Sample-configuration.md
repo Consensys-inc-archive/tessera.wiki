@@ -4,3 +4,5 @@ Below is a sample configuration json documenting the datatypes for each attribut
 [0.7.3](https://github.com/jpmorganchase/tessera/wiki/Tessera-v0.7.3-sample-settings)
 
 [0.8](https://github.com/jpmorganchase/tessera/wiki/Tessera-v0.8-sample-settings)
+
+[0.9](https://github.com/jpmorganchase/tessera/wiki/Tessera-v0.9-sample-settings)
