@@ -16,6 +16,8 @@ If set to true, the `peers` list will be used as the whitelisted urls for the Te
 "useWhiteList": true,
 ```
 
+---
+
 ### Database
 Tessera's database uses JDBC to connect to an external database. Any valid JDBC URL may be specified, refer to your providers details to construct a valid JDBC URL.
 
@@ -26,6 +28,8 @@ Tessera's database uses JDBC to connect to an external database. Any valid JDBC 
   "password": "[JDBC Password]"
 }
 ```
+
+---
 
 ### Server
 For server settings prior to v0.8, see [legacy settings](https://github.com/jpmorganchase/tessera/wiki/Legacy-server-settings).
@@ -87,6 +91,8 @@ Configuration details to allow Tessera to record monitoring data to a running In
 }
 ```
 
+---
+
 ### Peers
 A list of URLs used by Tessera to communicate with other nodes.  Peer info is shared between nodes during runtime (however, please note the section on `Peer Discovery` below).
 ```
@@ -109,12 +115,16 @@ If peer discovery is disabled, then **only** peers defined in the configuration 
 "disablePeerDiscovery": true
 ```
 
+---
+
 ### Always-send-to
 It is possible to configure a node that will be sent a copy of every transaction, even if it is not specified as a party to the transaction. This could be used, for example, to send a copy of every transaction to a node for audit purposes. Specify the public keys to forward transactions onto, and these will be included as if you had specified them on the `privateFor` field to start with.
 
 ```
 "alwaysSendTo":["<public key 1>", "<public key 2>"]
 ```
+
+---
 
 ### Unix socket file
 Path to the Unix domain socket file used to communicate between Quorum and Tessera.
