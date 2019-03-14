@@ -1,33 +1,3 @@
-```
-{
-  "sslConfig": {
-    "tls": "[Authentication mode : OFF,STRICT]",
-    "generateKeyStoreIfNotExisted": "[boolean]",
-    "serverKeyStore": "[Path to server keystore]",
-    "serverTlsKeyPath": "[Path to server TLS key path]",
-    "serverTlsCertificatePath": "[Path to server TLS cert path]",
-    "serverKeyStorePassword": "[Password required for server KeyStore]",
-    "serverTrustStore": "[Server trust store path]",
-    "serverTrustCertificates": [
-      "[Array of truststore certificates if no truststore is defined.]"
-    ],
-    "serverTrustStorePassword": "[Password required for server trust store]",
-    "serverTrustMode": "[Possible values: CA, TOFU, WHITELIST, CA_OR_TOFU, NONE]",
-    "clientKeyStore": "[Path to client keystore. The keystore that is used when communicating to other nodes.]",
-    "clientTlsKeyPath": "[Path to client TLS Key]",
-    "clientTlsCertificatePath": "[Path to client TLS cert]",
-    "clientKeyStorePassword": "[Password required for client KeyStore]",
-    "clientTrustStore": "[Path to client TrustStore]",
-    "clientTrustCertificates": [
-      "[Array of truststore certificates if no truststore is defined.]"
-    ],
-    "clientTrustStorePassword": "[Password required for client trust store]",
-    "clientTrustMode": "[Possible values: CA, TOFU, WHITELIST, CA_OR_TOFU, NONE]",
-    "knownClientsFile": "[TLS known clients file for the server. This contains the fingerprints of public keys of other nodes that are allowed to connect to this one.]",
-    "knownServersFile": "[TLS known servers file for the client. This contains the fingerprints of public keys of other nodes that this node has encountered.]"
-  }
-}
-```
 ### Usage
 Communications via TLS/SSL can be enabled by setting `"tls": "STRICT"`. If the value is set to `"OFF"`, the rest of the SSL configuration will not be considered.
 
@@ -127,3 +97,38 @@ The Trust Mode for both client and server must also be specified. Multiple trust
     "knownServersFile" : "knownServers"
   }
   ```
+
+---
+
+## Sample SSL config
+
+```json
+{
+  "sslConfig": {
+    "tls": "[Authentication mode : OFF,STRICT]",
+    "generateKeyStoreIfNotExisted": "[boolean]",
+    "serverKeyStore": "[Path to server keystore]",
+    "serverTlsKeyPath": "[Path to server TLS key path]",
+    "serverTlsCertificatePath": "[Path to server TLS cert path]",
+    "serverKeyStorePassword": "[Password required for server KeyStore]",
+    "serverTrustStore": "[Server trust store path]",
+    "serverTrustCertificates": [
+      "[Array of truststore certificates if no truststore is defined.]"
+    ],
+    "serverTrustStorePassword": "[Password required for server trust store]",
+    "serverTrustMode": "[Possible values: CA, TOFU, WHITELIST, CA_OR_TOFU, NONE]",
+    "clientKeyStore": "[Path to client keystore. The keystore that is used when communicating to other nodes.]",
+    "clientTlsKeyPath": "[Path to client TLS Key]",
+    "clientTlsCertificatePath": "[Path to client TLS cert]",
+    "clientKeyStorePassword": "[Password required for client KeyStore]",
+    "clientTrustStore": "[Path to client TrustStore]",
+    "clientTrustCertificates": [
+      "[Array of truststore certificates if no truststore is defined.]"
+    ],
+    "clientTrustStorePassword": "[Password required for client trust store]",
+    "clientTrustMode": "[Possible values: CA, TOFU, WHITELIST, CA_OR_TOFU, NONE]",
+    "knownClientsFile": "[TLS known clients file for the server. This contains the fingerprints of public keys of other nodes that are allowed to connect to this one.]",
+    "knownServersFile": "[TLS known servers file for the client. This contains the fingerprints of public keys of other nodes that this node has encountered.]"
+  }
+}
+```
