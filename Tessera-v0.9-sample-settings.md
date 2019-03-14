@@ -1,6 +1,8 @@
 Changes:
 - collapsed server socket definitions into a single property `serverAddress`
 
+---
+
 ```json
 {
     "useWhiteList": "boolean",
