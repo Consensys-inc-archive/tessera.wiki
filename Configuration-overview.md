@@ -43,7 +43,13 @@ The settings are a list of servers to start, such as:
 ]
 ```
 
-There are 4 server types: `P2P`, `Q2T`, `ThirdParty`, `ADMIN`.
+There are 4 server types: 
+- `P2P` - for Private Transaction Manager communication
+- `Q2T` - for Quorum to Tessera communications
+- `ThirdParty` - for external services (such as Quorum.js)
+- `ADMIN` - for admin/configuration management
+
+
 When defining a set of server settings, you define it for a particular server type.
 
 An individual server settings definition for an **HTTP** server looks like:
