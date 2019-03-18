@@ -8,8 +8,8 @@
 #### Enclave
 
 * [What is an Enclave?](https://github.com/jpmorganchase/tessera/wiki/What-is-an-Enclave%3F)
+* [Types of Enclave](https://github.com/jpmorganchase/tessera/wiki/Types-of-enclave)
 * [Setting up](https://github.com/jpmorganchase/tessera/wiki/Setting-up-an-enclave)
-* [Enclave FAQ](https://github.com/jpmorganchase/tessera/wiki/Enclave-FAQ)
 
 ### Configuration
 [Configuration Overview](Configuration-overview)
