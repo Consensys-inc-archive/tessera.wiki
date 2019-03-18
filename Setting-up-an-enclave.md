@@ -9,7 +9,7 @@ The configuration required is minimal, and only requires the following from the 
             "app": "ENCLAVE",
             "enabled": true,
             "serverAddress": "http://localhost:8080",
-            "communicationType": "REST"
+            "communicationType": "REST",
             "bindingAddress": "http://0.0.0.0:8080"
         }],
     "keys": {
