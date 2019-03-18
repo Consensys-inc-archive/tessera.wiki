@@ -12,13 +12,13 @@ The Transaction Manager, which handles peer management and database access, as w
 
 ### What exactly does the enclave handle?
 
-The Tessera enclave handles the following data:
+The Tessera enclave **handles** the following data:
 
 - public/private key access
 - public keys of extra recipients (** should be moved into Transaction Manager, not sensitive)
 - default identity of attached nodes
 
-The enclaves performs the following actions on request:
+The enclaves **performs** the following actions on request:
 
 - fetching the default identity for attached nodes (default public key)
 - providing forwarding keys for all transactions (** should be moved into Transaction Manager, not sensitive)
