@@ -27,3 +27,11 @@ The enclaves **performs** the following actions on request:
 - encrypting raw payloads for given sender
 - decrypting transactions for a given recipient (or sender)
 - adding new recipients for existing payloads
+
+### Where does the Enclave sit in the private transaction flow?
+
+The Enclave is the innermost actor of the sequence of events. The below diagram demonstrates where the enclave sits:
+
+![Quorum Tessera Privacy Flow](https://github.com/jpmorganchase/quorum-docs/blob/master/images/QuorumTransactionProcessing.JPG)
+
+As the diagram shows, each enclave interacts only with it's own transaction manager and no-one else.
