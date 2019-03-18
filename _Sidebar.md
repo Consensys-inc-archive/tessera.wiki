@@ -7,6 +7,8 @@
 
 #### Enclave
 
+* [Configuration](https://github.com/jpmorganchase/tessera/wiki/Setting-up-an-enclave)
+
 ### Configuration
 [Configuration Overview](Configuration-overview)
 
