@@ -1,6 +1,20 @@
 ## Interface Details
 
-### HTTP (Public API)
+All interfaces can be set to run over HTTP, GRPC or HTTP-over-Unix-Sockets.
+
+### gRPC (for inter-node communication)
+
+We currently have an implementation of gRPC for peer node communication as experiment API. This is not enabled on Quorum yet, but between Tessera nodes they can be enabled by adding in a couple of properties in the configuration file as child elements of `serverConfig`.
+
+- `grpcPort` - when this value is specified, Tessera node will start a gRPC server listening on this port. The normal `port` value would still be used for starting REST server.
+
+- `communicationType` - possible values are `REST`, `GRPC`. Default value is `REST`.
+
+Please note that communication between Quorum and Tessera are still via unix socket. This communication flag provides additional options for Tessera peer-to-peer communication. If gRPC is the option specified, please ensure the peers urls are provided with the appropriate ports.
+
+---
+
+### Tessera to Tessera - Public API
 
 Tessera nodes communicate with each other for:
 
@@ -15,24 +29,23 @@ The following endpoints are advertised on this interface:
 - `/resend`
 - `/partyinfo`
 
-### Third Party HTTP (Public API)
+### Third Party - Public API 
 
 Tessera nodes communicate with third parties for:
 
-- storing encrypted payloads
+- storing encrypted payloads for external applications
 
 The following endpoints are advertised on this interface:
 
 - `/version`
 - `/upcheck`
-- **`/storeraw`**
+- `/storeraw`
 
-
-### Unix Domain Socket (Private API)
+### Quorum to Tessera - Private API
 
 Quorum uses this API to:
-- Check if the local Tessera node is running.
-- Send and receive details of private transactions(hash).
+- Check if the local Tessera node is running
+- Send and receive details of private transactions
 
 The following endpoints are advertised on this interface:
 - `/version`
@@ -41,18 +54,7 @@ The following endpoints are advertised on this interface:
 - `/send`
 - `/receiveraw`
 - `/receive`
-- **`/sendsignedtx`**
-
-### gRPC (for inter-node communication)
-
-We currently have an implementation of gRPC for peer node communication as experiment API. This is not enabled on Quorum yet, but between Tessera nodes they can be enabled by adding in a couple of properties in the configuration file as child elements of `serverConfig`.
-
-- `grpcPort` - when this value is specified, Tessera node will start a gRPC server listening on this port. The normal `port` value would still be used for starting REST server.
-
-- `communicationType` - possible values are `REST`, `GRPC`. Default value is `REST`.
-
-Please note that communication between Quorum and Tessera are still via unix socket. This communication flag provides additional options for Tessera peer-to-peer communication. If gRPC is the option specified, please ensure the peers urls are provided with the appropriate ports.
-
+- `/sendsignedtx`
 
 ## API Details
 
