@@ -2,7 +2,7 @@
 
 The configuration for the enclave is designed to the same as for the Transaction Manager.
 
-The configuration required is minimal, and only requires the following from the main config:
+The configuration required is minimal, and only requires the following from the main config (as an example):
 ```json
 {
     "serverConfigs": [{
