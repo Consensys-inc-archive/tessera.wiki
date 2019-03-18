@@ -9,6 +9,8 @@ The local enclave is the classical option that was included in versions of Tesse
 
 In order to use the local enclave, you simply need to not specify an Enclave server type in the configuration. don't forget to specify the enclave config in the Transaction Manager config file.
 
+See [an example](https://github.com/jpmorganchase/tessera/wiki/Setting-up-an-enclave#local-enclave).
+
 ### HTTP Enclave
 
 #### What?
@@ -16,6 +18,8 @@ The HTTP Enclave is a remote enclave that serves RESTful endpoints over HTTP. Th
 
 #### How to use?
 The HTTP enclave can be started up by specifying an `ENCLAVE` server app type, with REST as the communication type. This same configuration should be put into the TM configuration so it knows where to find the remote enclave. Remember to set TLS settings as appropriate, with the TM being a client of the Enclave.
+
+See [an example](https://github.com/jpmorganchase/tessera/wiki/Setting-up-an-enclave#remote-enclave).
 
 ### In development
 Other enclave types are being worked on, including:
