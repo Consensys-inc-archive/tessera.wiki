@@ -18,6 +18,8 @@ The following should be present in the TM configuration:
 ```
 
 ### Remote enclave
+Using a remote enclave requires adding the enclave clients to the class path, alongside the transaction manager as such: `java -cp /path/to/transactionmanager.jar:/path/to/enclave-client.jar com.quroum.tessera.Launcher -configfile /path/to/config.json`
+
 The configuration required is minimal, and only requires the following from the main config (as an example):
 
 In the remote enclave config:
