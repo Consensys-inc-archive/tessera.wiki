@@ -23,6 +23,5 @@ See [an example](https://github.com/jpmorganchase/tessera/wiki/Setting-up-an-enc
 
 ### In development
 Other enclave types are being worked on, including:
-- GRPC
 - Websocket
 - Hardware
