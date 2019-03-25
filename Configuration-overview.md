@@ -83,6 +83,27 @@ and for **Unix Socket** servers
 }
 ```
 
+#### Server config changes between 0.8 and 0.9
+Rather than modelling unix socket file as a communication type in 0.9 the use of a unix socket is expressed with a custom uri scheme 'unix'. 
+```
+{
+    "app": "Q2T",
+    "enabled": <boolean>, //Whether the server is enabled
+    "serverUri":"unix://[path]
+    "communicationType" : "REST"
+}
+```
+Likewise for the REST over http example
+
+```
+{
+    "app": "<app type>",  //The app type for this server, one of P2P, Q2T, ThirdParty, ADMIN
+    "enabled": <boolean>, //Whether the server is enabled
+    "serverUri":"http://[host]:[port]/[path]
+    "communicationType" : "REST"
+}
+```
+
 ### TLS/SSL: server sub-config
 See [TLS/SSL](TLS) page.
 
