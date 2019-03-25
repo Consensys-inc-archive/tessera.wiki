@@ -42,3 +42,9 @@ Configuration details to allow Tessera to record monitoring data to a running In
   "dbName": "[Name of InfluxDB]"
 }
 ```
+
+### Unix socket file
+Path to the Unix domain socket file used to communicate between Quorum and Tessera.
+```
+"unixSocketFile" : "/path/to/socketfile.ipc"
+```
