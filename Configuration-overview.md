@@ -52,7 +52,7 @@ There are 4 server types:
 
 When defining a set of server settings, you define it for a particular server type.
 
-An individual server settings definition for an **HTTP** server looks like:
+An individual server settings (v0.8) definition for an **HTTP** server looks like:
 ```
 {
     "app": "<app type>",  //The app type for this server, one of P2P, Q2T, ThirdParty, ADMIN
