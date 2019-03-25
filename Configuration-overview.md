@@ -153,8 +153,3 @@ It is possible to configure a node that will be sent a copy of every transaction
 
 ---
 
-### Unix socket file
-Path to the Unix domain socket file used to communicate between Quorum and Tessera.
-```
-"unixSocketFile" : "/path/to/socketfile.ipc"
-```
