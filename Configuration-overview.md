@@ -70,7 +70,7 @@ An individual server settings (v0.8) definition for an **HTTP** server looks lik
 }
 ```
 
-and for **Unix Socket** servers
+and for **Unix Socket** servers (this config is for version 0.8 see _Server config changes between 0.8 and 0.9_ 
 ```
 {
     "app": "<app type>",  //The app type for this server, one of P2P, Q2T, ThirdParty, ADMIN
