@@ -34,7 +34,8 @@ If the value is set to `"OFF"`, the rest of the SSL configuration will not be co
     
     "knownClientsFile": "[TLS known clients file for the server. This contains the fingerprints of public keys of other nodes that are allowed to connect to this one.]",
     "knownServersFile": "[TLS known servers file for the client. This contains the fingerprints of public keys of other nodes that this node has encountered.]",
-    "generateKeyStoreIfNotExisted": "[boolean]"
+    "generateKeyStoreIfNotExisted": "[boolean]",
+    "environmentVariablePrefix": "[Prefix to uniquely identify environment variables for this particular server ssl config]"
   }
 }
 ```
@@ -50,13 +51,28 @@ When SSL is enabled, each node will need to have certificates and keys defined f
 `.jks` files take precedence over `.pem` files if both are provided for client-side or server-side.
 
 #### Keystores
+##### Passwords
+Passwords for secured `.jks` keystores can be provided in multiple ways, and in the following order of precedence:
+1. *Prefixed* environment variables
+    * `<PREFIX>_TESSERA_SERVER_KEYSTORE_PWD`, `<PREFIX>_TESSERA_SERVER_TRUSTSTORE_PWD`
+    * `<PREFIX>_TESSERA_CLIENT_KEYSTORE_PWD`, `<PREFIX>_TESSERA_CLIENT_TRUSTSTORE_PWD`
+1. Config file 
+    * `serverKeyStorePassword`, `serverTrustStorePassword`
+    * `clientKeyStorePassword`, `clientTrustStorePassword`
+1. *Global* environment variables
+    * `TESSERA_SERVER_KEYSTORE_PWD`, `TESSERA_SERVER_TRUSTSTORE_PWD`
+    * `TESSERA_CLIENT_KEYSTORE_PWD`, `TESSERA_CLIENT_TRUSTSTORE_PWD`
+
+The *global* environment variables, if set, are applied to all server configs defined in the configfile (i.e. if a P2P and ADMIN server are both configured with TLS then the values set for the global environment variables will be used for both).  These values are ignored if the passwords are also provided in the configfile or as prefixed environment variables.
+
+The *prefixed* environment variables are only applied to the servers with that `environmentVariablePrefix` value defined in their config.  This allows, for example, a P2P and ADMIN server to be configured with different prefixes, `P2P` and `ADMIN`.  Different keystores can then be used for each server and the individual passwords provided with `P2P_<...>` and `ADMIN_<...>`.
+
 ##### Generating keystores
 If keystores do not already exist, Tessera can generate `.jks` (Java keystore) files for use with non-CA Trust Modes (see Trust Modes).
 
 By setting `"generateKeyStoreIfNotExisted": "true"`, Tessera will check whether files already exist at the paths provided in the `serverKeyStore` and `clientKeyStore` config values.  If the files do not exist: 
 1. New keystores will be generated and saved at the `serverKeyStore` and `clientKeyStore` paths
-2. The keystores will be secured using the corresponding passwords if they are provided in the config
-
+2. The keystores will be secured using the corresponding passwords if they are provided (see Passwords)
 
 #### PEM files
 Below is a config sample for using the `.pem` file format:
