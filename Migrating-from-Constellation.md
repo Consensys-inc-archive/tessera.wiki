@@ -3,8 +3,6 @@ Two utilities are included to help with migrating existing Constellation configu
 
 A full migration workflow would be as follows:
 1. Shut down the Constellation/Quorum nodes
-2. Perform database migration
-3. Perform configuration migration
+2. Perform [database migration](https://github.com/jpmorganchase/tessera/wiki/Data-migration)
+3. Perform [configuration migration](https://github.com/jpmorganchase/tessera/wiki/Configuration-migration)
 4. Start Tessera/Quorum nodes
-
-Then follow the instructions for [data migration](https://github.com/jpmorganchase/tessera/wiki/Data-migration) and [config migration](https://github.com/jpmorganchase/tessera/wiki/Configuration-migration).
