@@ -37,6 +37,8 @@
 
 [Migrating from Constellation](Migrating-from-Constellation)
 
+* [Config migration](https://github.com/jpmorganchase/tessera/wiki/Configuration-migration)
+
 ### Other
 [What's next](What's-next)
 
