@@ -16,7 +16,7 @@ The following should be present in the TM configuration:
     "alwaysSendTo": []
 }
 ```
-
+ 
 ### Remote enclave
 The configuration required is minimal, and only requires the following from the main config (as an example):
 
