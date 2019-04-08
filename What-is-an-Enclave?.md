@@ -32,6 +32,6 @@ The enclaves **performs** the following actions on request:
 
 The Enclave is the innermost actor of the sequence of events. The below diagram demonstrates where the enclave sits:
 
-![Quorum Tessera Privacy Flow](https://github.com/jpmorganchase/quorum-docs/blob/master/images/QuorumTransactionProcessing.JPG)
+![Quorum Tessera Privacy Flow](https://github.com/jpmorganchase/tessera/raw/master/Tessera%20Privacy%20flow.jpeg)
 
 As the diagram shows, each enclave interacts only with it's own transaction manager and no-one else.
