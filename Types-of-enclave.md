@@ -24,7 +24,7 @@ The HTTP enclave could be deployed in a completely secure environment away from 
 
 See [an example](https://github.com/jpmorganchase/tessera/wiki/Setting-up-an-enclave#remote-enclave).
 
-### In development
+### In Roadmap
 Other enclave types are being worked on, including:
 - Websocket
 - Hardware
