@@ -19,6 +19,9 @@ The HTTP Enclave is a remote enclave that serves RESTful endpoints over HTTP. Th
 #### How to use?
 The HTTP enclave can be started up by specifying an `ENCLAVE` server app type, with REST as the communication type. This same configuration should be put into the TM configuration so it knows where to find the remote enclave. Remember to set TLS settings as appropriate, with the TM being a client of the Enclave.
 
+#### Advantage?
+The HTTP enclave could be deployed in a completely secure environment away from local machine where TM process runs and it adds this additional layer of security for private keys which is only accessible from HTTP enclave.
+
 See [an example](https://github.com/jpmorganchase/tessera/wiki/Setting-up-an-enclave#remote-enclave).
 
 ### In development
