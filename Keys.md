@@ -26,7 +26,7 @@ You can use existing private/public key pairs as well as use Tessera to generate
 Key pairs can be provided in several ways:
 
 #### 1. Direct key pairs
-_Direct key pairs are a convenient but least secure configuration option as you end up declaring you private key in the configuration file. More secure are available and preferable for production environments. _
+**Direct key pairs are a convenient but least secure configuration option as you end up declaring you private key in the configuration file. More secure are available and preferable for production environments.**
 
 The key pair data is provided in plain text in the configfile:
 ```
