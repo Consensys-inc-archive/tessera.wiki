@@ -51,8 +51,9 @@ and in the TM configuration:
     "communicationType": "REST"
 }],
 ```
-The keys are the same as the Transaction Manager configuration, and can use all the key types including vaults.
-
+The keys are the same as the Transaction Manager configuration, and can use all the key types including vaults.  When using a vault with the enclave, be sure to include the corresponding jar on the classpath, either:
+* `/path/to/azure-key-vault-0.9-SNAPSHOT-all.jar`
+* `/path/to/hashicorp-key-vault-0.9-SNAPSHOT-all.jar`
 
 If using the all-in-one Transaction Manager jar, all the relevant files are included, and just the configuration needs to be updated for the TM.
 
