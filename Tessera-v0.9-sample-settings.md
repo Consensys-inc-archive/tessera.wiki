@@ -5,7 +5,7 @@
 
 **Sample**
 
-```json
+```
 {
     "useWhiteList": "boolean",
 
