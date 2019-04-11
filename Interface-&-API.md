@@ -56,6 +56,16 @@ The following endpoints are advertised on this interface:
 - `/receive`
 - `/sendsignedtx`
 
+### Admin API
+
+Admins should use this API to:
+- Access information about the Tessera node
+- Make changes to the configuration of the Tessera node
+
+The following endpoints are advertised on this API:
+- `/peers` - Add to, and retrieve from, the Tessera node's peers list
+- `/keypairs` - Retrieve all public keys or search for a particular public key in use by the Tessera node
+
 ## API Details
 
 **`version`** - _Get Tessera version_
