@@ -38,6 +38,7 @@ Tessera can read and write keys to the following secret engine type:
 The K/V Version 2 secret engine supports versioning of secrets, however only a limited number of versions are retained.  This number can be changed as part of the Vault configuration process.
 
 ### Enabling Tessera to use the vault
+#### Environment Variables
 If using a Hashicorp Vault, Tessera requires certain environment variables to be set depending on the auth method being used.
 
 - If using the AppRole auth method, set:
@@ -50,3 +51,6 @@ If using a Hashicorp Vault, Tessera requires certain environment variables to be
   1. `HASHICORP_TOKEN`
 
 > If using TLS additional environment variables must be set.  See [Keys](Keys) for more information as well as details of the Tessera configuration required to retrieve keys from a Vault.
+
+#### Dependencies
+The Hashicorp dependencies are included in the `tessera-app-<version>-app.jar`.  If using the `tessera-simple-<version>-app.jar` then `hashicorp-key-vault-<version>-all.jar` must be added to the classpath.

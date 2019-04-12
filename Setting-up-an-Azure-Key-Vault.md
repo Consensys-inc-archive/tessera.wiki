@@ -57,8 +57,12 @@ To authorise the newly registered app to use the Key Vault complete the followin
 1. Enable the `Get` and `Set` secret permissions 
 
 ### Enabling Tessera to use the vault
+#### Environment Variables
 If using an Azure Key Vault, Tessera requires two environment variables to be set:
 1. `AZURE_CLIENT_ID`: The `Application ID`
 1. `AZURE_CLIENT_SECRET`: The application registration `key`
 
-Both of these values can be retrieved during the application registration process as outlined above. 
+Both of these values can be retrieved during the application registration process as outlined above.
+
+#### Dependencies
+The Azure dependencies are included in the `tessera-app-<version>-app.jar`.  If using the `tessera-simple-<version>-app.jar` then `azure-key-vault-<version>-all.jar` must be added to the classpath.
