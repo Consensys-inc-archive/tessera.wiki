@@ -3,7 +3,12 @@
 ### System components
 [How Tessera works](How-Tessera-works)
 
+### Tessera Services
+
 #### Transaction Manager
+
+* [What is a transaction manager?](https://github.com/jpmorganchase/tessera/wiki/What-is-a-transaction-manager%3F)
+* [Setting up](https://github.com/jpmorganchase/tessera/wiki/Setting-up-a-transaction-manager)
 
 #### Enclave
 
