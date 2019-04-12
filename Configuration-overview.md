@@ -32,75 +32,102 @@ Tessera's database uses JDBC to connect to an external database. Any valid JDBC 
 ---
 
 ### Server
-For server settings prior to v0.8, see [legacy settings](https://github.com/jpmorganchase/tessera/wiki/Legacy-server-settings).
+> **For Tessera versions prior to 0.8:** See [Legacy Server Settings](Legacy-server-settings).
 
-The server settings split various parts of the application to only run on certain network interfaces, giving more granular control.
+To allow for a greater level of control, Tessera's API has been separated into distinct groups.  Each group is only accessible over a specific server type.  Tessera can be started with different combinations of these servers depending on the functionality required.  This is defined in the configuration and determines the APIs that are available and how they are accessed.
+ 
+The possible server types are:
+- `P2P` - Tessera uses this server to communicate with other Transaction Managers (the URI for this server can be shared with other nodes to be used in their `peer` list - see below)
+- `Q2T` - This server is used for communications between Tessera and its corresponding Quorum node
+- `ENCLAVE` - If using a remote enclave, this defines the connection details for the remote enclave server (see the [Enclave docs](Types-of-Enclave) for more info) 
+- `ThirdParty` - This server is used to expose certain Transaction Manager functionality to external services such as Quorum.js
+- `ADMIN` - This server is used for configuration management. It is intended for use by the administrator of the Tessera node and is not recommended to be advertised publicly
 
-The settings are a list of servers to start, such as:
+The servers to be started are provided as a list:
 ```
 "serverConfigs": [
    ...<server settings>...
 ]
 ```
 
-There are 4 server types: 
-- `P2P` - for Private Transaction Manager communication
-- `Q2T` - for Quorum to Tessera communications
-- `ThirdParty` - for external services (such as Quorum.js)
-- `ADMIN` - for admin/configuration management
+Each server is individually configurable and can advertise over HTTP, HTTPS or a Unix Socket.  The format of an individual server config is slightly different between Tessera v0.9 and v0.8:
 
-
-When defining a set of server settings, you define it for a particular server type.
-
-An individual server settings (v0.8) definition for an **HTTP** server looks like:
+#### Server configuration (v0.9)
+HTTP:
 ```
 {
-    "app": "<app type>",  //The app type for this server, one of P2P, Q2T, ThirdParty, ADMIN
-    "enabled": <boolean>, //Whether the server is enabled
+    "app": "<app type>",
+    "enabled": <boolean>,
+    "serverUri":"http://[host]:[port]/[path]
+    "communicationType" : <enum>, // "REST" or "GRPC"
+}
+```
+HTTPS:
+```
+{
+    "app": "<app type>",
+    "enabled": <boolean>,
+    "serverUri":"https://[host]:[port]/[path]
+    "communicationType" : <enum>, // "REST" or "GRPC"
+    "sslConfig": {
+        ...<SSL settings, see below>...
+    }
+}
+```
+Unix Socket:
+```
+{
+    "app": "<app type>",
+    "enabled": <boolean>,
+    "serverUri":"unix://[path],
+    "communicationType" : "REST"
+}
+```
+
+#### Server configuration (v0.8)
+HTTP:
+```
+{
+    "app": "<app type>",
+    "enabled": <boolean>,
     "serverSocket":{
         "type": "INET",
-        "port": <int>, //The post to advertise and bind on (if binding address not set)
+        "port": <int>, //The port to advertise and bind on (if binding address not set)
         "hostName": <string> // The hostname to advertise and bind on (if binding address not set)
     },
-    "communicationType" : <enum>, // One of "REST" or "GRPC"
+    "communicationType" : <enum>, // "REST" or "GRPC"
     "bindingAddress": <string> //An address to bind the server to that overrides the one defined above
+}
+```
+
+HTTPS:
+```
+{
+    "app": "<app type>",
+    "enabled": <boolean>,
+    "serverSocket":{
+        "type": "INET",
+        "port": <int>, //The port to advertise and bind on (if binding address not set)
+        "hostName": <string> // The hostname to advertise and bind on (if binding address not set)
+    },
+    "communicationType" : <enum>, // "REST" or "GRPC"
+    "bindingAddress": <string>, //An address to bind the server to that overrides the one defined above
     "sslConfig": {
-       ...<SSL settings, see above>...
+       ...<SSL settings, see below>...
     }
 }
 ```
 
-and for **Unix Socket** servers (this config is for version 0.8 see _Server config changes between 0.8 and 0.9_ 
+Unix Socket: 
 ```
 {
-    "app": "<app type>",  //The app type for this server, one of P2P, Q2T, ThirdParty, ADMIN
-    "enabled": <boolean>, //Whether the server is enabled
+    "app": "<app type>",  
+    "enabled": <boolean>, 
     "serverSocket":{
         "type":"UNIX",
         "path": <string> //the path of the unix socket to create
     },
-    "communicationType" : <enum> // One of "UNIX_SOCKET"
-}
-```
-
-#### Server config changes between 0.8 and 0.9
-Rather than modelling unix socket file as a communication type in 0.9 the use of a unix socket is expressed with a custom uri scheme 'unix'. 
-```
-{
-    "app": "Q2T",
-    "enabled": <boolean>, //Whether the server is enabled
-    "serverUri":"unix://[path]
-    "communicationType" : "REST"
-}
-```
-Likewise for the REST over http example
-
-```
-{
-    "app": "<app type>",  //The app type for this server, one of P2P, Q2T, ThirdParty, ADMIN
-    "enabled": <boolean>, //Whether the server is enabled
-    "serverUri":"http://[host]:[port]/[path]
-    "communicationType" : "REST"
+    "communicationType" : "UNIX_SOCKET"
 }
 ```
 
