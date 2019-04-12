@@ -16,6 +16,16 @@
 * [Types of Enclave](https://github.com/jpmorganchase/tessera/wiki/Types-of-enclave)
 * [Setting up](https://github.com/jpmorganchase/tessera/wiki/Setting-up-an-enclave)
 
+#### Keys
+
+[Keys](Keys)
+
+[Generating & securing keys](Generating-&-securing-keys)
+
+[Setting up an Azure Key Vault](Setting-up-an-Azure-Key-Vault)
+
+[Setting up a Hashicorp Vault](Setting-up-a-Hashicorp-Vault)
+
 ### Configuration
 [Configuration Overview](Configuration-overview)
 
@@ -25,15 +35,6 @@
 
 [TLS/SSL](TLS)
 
-### Keys
-
-[Keys](Keys)
-
-[Generating & securing keys](Generating-&-securing-keys)
-
-[Setting up an Azure Key Vault](Setting-up-an-Azure-Key-Vault)
-
-[Setting up a Hashicorp Vault](Setting-up-a-Hashicorp-Vault)
 
 ### Usage
 [Interface & API](Interface-&-API)
