@@ -1,6 +1,6 @@
 Administrators of a Tessera node can use the `admin` CLI command to make changes to the node.  These changes are made while the node is running and do not require a node restart.
 
-The `admin` CLI makes use of the [ADMIN server API](Interface-&-API.md) and provides some additional features.  An ADMIN server must have been configured at startup (see [Configuration Overview](Configuration-overview.md)).  
+The `admin` CLI makes use of the [ADMIN server API](Interface-&-API) and provides some additional features.  An ADMIN server must have been configured at startup (see [Configuration Overview](Configuration-overview)).  
 
 After starting a node with `tessera -configfile /path/to/node-config.json`, the admin CLI can be used.  Currently supported admin commands are:
 - `addpeer`: Add a new peer to a running node
