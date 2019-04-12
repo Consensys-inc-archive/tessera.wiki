@@ -35,6 +35,8 @@
 ### Usage
 [Interface & API](Interface-&-API)
 
+[Admin Commands](Admin-commands)
+
 [Monitoring](Monitoring)
 
 [Migrating from Constellation](Migrating-from-Constellation)
