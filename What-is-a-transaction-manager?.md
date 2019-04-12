@@ -1,1 +1,1 @@
-A transaction manages transactions!
+A transaction manager manages transactions!
