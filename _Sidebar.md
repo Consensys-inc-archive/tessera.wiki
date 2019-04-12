@@ -7,6 +7,7 @@
 
 #### Transaction Manager
 
+* [What is a transaction manager?](https://github.com/jpmorganchase/tessera/wiki/What-is-a-transaction-manager%3F)
 
 
 #### Enclave
