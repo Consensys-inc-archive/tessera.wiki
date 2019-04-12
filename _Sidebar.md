@@ -20,11 +20,9 @@
 
 [Keys](Keys)
 
-[Generating & securing keys](Generating-&-securing-keys)
-
-[Setting up an Azure Key Vault](Setting-up-an-Azure-Key-Vault)
-
-[Setting up a Hashicorp Vault](Setting-up-a-Hashicorp-Vault)
+*[Generating & securing keys](Generating-&-securing-keys)
+*[Setting up an Azure Key Vault](Setting-up-an-Azure-Key-Vault)
+*[Setting up a Hashicorp Vault](Setting-up-a-Hashicorp-Vault)
 
 ### Configuration
 [Configuration Overview](Configuration-overview)
