@@ -1,6 +1,20 @@
 **Changes:**
 - collapsed server socket definitions into a single property `serverAddress`
 
+e.g.
+```
+"serverSocket": {
+    "type":"INET",
+    "port": 9001,
+    "hostName": "http://localhost"
+},
+```
+becomes
+```
+"serverAddress": "http://localhost:9001",
+```
+
+
 ---
 
 **Sample**
