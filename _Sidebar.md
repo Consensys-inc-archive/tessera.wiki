@@ -9,6 +9,7 @@
 
 * [What is a transaction manager?](https://github.com/jpmorganchase/tessera/wiki/What-is-a-transaction-manager%3F)
 * [Setting up](https://github.com/jpmorganchase/tessera/wiki/Setting-up-a-transaction-manager)
+* [Data recovery](https://github.com/jpmorganchase/tessera/wiki/Data-recovery)
 
 #### Enclave
 
