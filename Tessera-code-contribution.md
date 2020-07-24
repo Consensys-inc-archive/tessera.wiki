@@ -9,10 +9,10 @@ Commits which do not comply with the coding standards and without substance are 
 
 We are happy for all contributions including:
 
- * End to End Flow
+ * Improved End to End Flow diagram
  * Documentation updates
  * Code contributions
- * Responding to other issues/support our community
+ * Responding to other issues/supporting our community
 
 Please refer our [Product Roadmap](http://docs.goquorum.com/en/latest/roadmap/) or [Issues](https://github.com/jpmorganchase/tessera/issues) for ideas to contribute.
 
