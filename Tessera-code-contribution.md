@@ -19,10 +19,11 @@ Please refer our [Product Roadmap](http://docs.goquorum.com/en/latest/roadmap/) 
 ## What makes a good contribution ?
 
  * Code must adhere to proper coding standards and self-documenting, easy to understand and explain
- * Include test coverage (both unit and integration). Without 100 % test coverage the build will fail. All submissions must be testable in an automated fashion. If the change needed end to end testing with Quorum, also contribute to our [Quorum acceptance Test suite](https://github.com/jpmorganchase/quorum-acceptance-tests).
- * Raise individual features/enhancements separately and do not bundle them as one big change
- * Also link each change to the issue (if it is new feature, please create an issue and link it too)
+ * Include test coverage (both unit and integration). Without 100 % test coverage the build will fail. All submissions must be testable in an automated fashion. 
+ * If the change needs end to end testing with Quorum, please also contribute to our [Quorum acceptance Test suite](https://github.com/jpmorganchase/quorum-acceptance-tests).
+ * Raise individual features/enhancements separately and do not bundle them as one big change.
+ * Link each change to an issue (if it is new feature, please create an issue before contributing with the change)
  * Add proper commit messages and description of change in the request. 
- * Add logging at appropriate level on your contribution. 
+ * Always add logging at appropriate level where applicable. 
 
 
