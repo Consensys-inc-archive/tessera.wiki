@@ -1,4 +1,6 @@
-# Welcome to the Tessera wiki!
+# Consensys Quorum Tessera
 
-* For developer documentation, please visit our [documentation site](http://docs.goquorum.com/en/latest/Privacy/Tessera/Tessera/).
+Tessera is Consensys Quorum Private Transaction Manager
+
+* For documentation, please visit [Quorum Tessera documentation site](https://docs.tessera.consensys.net/).
 
